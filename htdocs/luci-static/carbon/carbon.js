@@ -204,7 +204,7 @@
 		'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
 		(ICONS[name] || ICONS.square) + '</svg>';
 
-	const LOGO = '<img class="cb-jd-logo" src="/luci-static/carbon/router-logo.png?v=1.2.2-r4" alt="京东云无线宝">';
+	const LOGO = '<img class="cb-jd-logo" src="/luci-static/carbon/router-logo.png?v=1.2.2-r5" alt="京东云无线宝">';
 	let logoSeq = 0;
 	const logo = C.logo = () => LOGO.replace(/\bcb-logo-/g, 'cb-h' + (++logoSeq) + '-');
 
@@ -4096,10 +4096,17 @@
 					if (info) {
 						const m = info.memory || {};
 						if (m.total) {
-							const avail = m.available != null ? m.available : (m.free || 0) + (m.buffered || 0) + (m.cached || 0);
-							const used = Math.max(0, m.total - avail);
-							const cache = Math.min(Math.max(0, m.total - used), (m.buffered || 0) + (m.cached || 0));
-							const free = Math.max(0, m.total - used - cache);
+							const cache = Math.min(m.total, (m.buffered || 0) + (m.cached || 0));
+							let used, free;
+							if (m.free != null) {
+								free = Math.min(Math.max(0, m.free), m.total - cache);
+								used = Math.max(0, m.total - cache - free);
+							}
+							else {
+								const avail = m.available != null ? m.available : cache;
+								used = Math.max(0, m.total - avail);
+								free = Math.max(0, m.total - used - cache);
+							}
 							view.resources.rMem.set(used / m.total * 100, fmt.pair(used, m.total));
 							view.resources.memTitle.textContent = fmt.bytesStr(m.total);
 							view.resources.membar.innerHTML = '';
