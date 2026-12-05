@@ -10,7 +10,7 @@
 	import { getuid, getspnam } from 'luci.core';
 	import { access, readfile, stat } from 'fs';
 
-	const brand = '京东云雅典娜';
+	const brand = 'JDCloud Athena';
 	const boardinfo = ubus.call('system', 'board') ?? {};
 	const hostname = striptags(boardinfo.hostname ?? brand);
 	const model = striptags(boardinfo.model ?? '');
