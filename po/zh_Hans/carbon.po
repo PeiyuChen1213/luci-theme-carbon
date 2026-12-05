@@ -368,7 +368,7 @@ msgstr "保存菜单失败。"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Free"
-msgstr "可用"
+msgstr "空闲"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Game console"

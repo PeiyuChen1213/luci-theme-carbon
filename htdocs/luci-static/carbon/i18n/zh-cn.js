@@ -88,7 +88,7 @@
 	"Expand sidebar": "展开侧边栏",
 	"Failed to save layout.": "保存布局失败。",
 	"Failed to save menu.": "保存菜单失败。",
-	"Free": "可用",
+	"Free": "空闲",
 	"Game console": "游戏机",
 	"Gateway": "网关",
 	"GitHub (opens in a new tab)": "GitHub（在新标签页打开）",
