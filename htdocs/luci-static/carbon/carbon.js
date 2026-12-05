@@ -340,7 +340,7 @@
 		] },
 		{ group: N_('System'), items: [
 			{ title: N_('Software'), icon: 'box', paths: ['system/package-manager', 'system/opkg'] },
-			{ title: N_('JDCloud Athena Settings'), icon: 'carbon', paths: ['system/carbon-update'] },
+			{ title: N_('JDCloud Athena Settings'), icon: 'carbon', paths: ['system/jdcloud-athena', 'system/carbon-update'] },
 			{ title: N_('Password'), icon: 'key', paths: ['system/admin'] },
 			{ title: N_('Backup & Upgrade'), icon: 'download', paths: ['system/flash'] },
 			{ title: N_('Reboot'), icon: 'power', paths: ['system/reboot'] }
@@ -3377,11 +3377,7 @@
 			const metaItem = (label, valEl) => h('div', { class: 'cb-meta' }, [h('span', { class: 'cb-meta-label', text: label }), valEl]);
 			const manage = (href) => href ? h('a', { class: 'cb-card-link', href: href, text: t('Manage') }) : null;
 			const deviceTitle = () => h('span', { text: t('Discovered devices'), title: t('May include offline devices.') });
-			const heroIcon = () => {
-				const custom = document.querySelector('.cb-brand-logo[data-custom]');
-				return custom ? h('div', { class: 'cb-hero-icon custom' }, h('img', { src: custom.getAttribute('src'), alt: '' }))
-					: h('div', { class: 'cb-hero-icon', html: logo() });
-			};
+			const heroIcon = () => h('div', { class: 'cb-hero-icon', html: logo() });
 			const setRate = (r, v) => { const b = fmt.bytes(v, true); r.val.innerHTML = esc(b[0]) + '<small>' + esc(b[1]) + '</small>'; };
 			const setSpan = (el, n) => {
 				el.className = el.className.replace(/\bspan-\d+\b/g, '').trim() + ' span-' + n;
@@ -3978,9 +3974,11 @@
 						]),
 						h('div', { class: 'cb-list-aside' }, [
 							h('span', { class: 'cb-mono cb-hide-sm', text: (l.macaddr || '').toUpperCase() }),
-							h('span', null, [
-								l.wifi ? h('span', { class: 'cb-tag cb-tag-wifi', title: t('Connected over Wi-Fi') + (wifi ? ' · ' + wifi : ''), 'aria-label': wifi || t('Wi-Fi'), html: icon('wifi') + '<span class="cb-tag-text">' + esc(wifi || t('Wi-Fi')) + '</span>' }) : null,
-								id.priv ? h('span', { class: 'cb-tag', title: t('Randomised MAC address'), text: t('Private') }) : null,
+							h('div', { class: 'cb-device-meta' }, [
+								h('div', { class: 'cb-device-tags' }, [
+									l.wifi ? h('span', { class: 'cb-tag cb-tag-wifi', title: t('Connected over Wi-Fi') + (wifi ? ' · ' + wifi : ''), 'aria-label': wifi || t('Wi-Fi'), html: icon('wifi') + '<span class="cb-tag-text">' + esc(wifi || t('Wi-Fi')) + '</span>' }) : null,
+									id.priv ? h('span', { class: 'cb-tag', title: t('Randomised MAC address'), text: t('Private') }) : null
+								]),
 								lease ? h('span', { class: 'cb-device-source', text: lease }) : null
 							])
 						])

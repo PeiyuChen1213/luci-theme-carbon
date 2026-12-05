@@ -42,7 +42,6 @@ https://github.com/user-attachments/assets/e3786af2-336f-4d6b-86bc-396e26679d6b
 - **Themes & languages**: light / dark / auto mode switch and a built-in language switcher for all installed LuCI languages (13 built-in theme translations).
 - **Keyboard & touch friendly**: arrow-key controls, focus-managed phone drawer, and rail sub-menus accessible via tap or keyboard.
 - **Mobile friendly**: drawer navigation and tables that reflow into cards.
-- **Custom logo**: upload common image formats or safe SVGs in theme settings to replace icons across pages and browser tabs; preserved across upgrades.
 - **Broad compatibility**: existing LuCI pages and plugins keep working; one architecture-independent package for every router.
 
 ## Installation & Usage
@@ -123,7 +122,6 @@ Carbon becomes the default theme. Refresh the page, then **log out and log in on
 | Language | bottom-left of the sidebar (changes LuCI's language, same as *System → Language*; a list when more than two are installed) |
 | Live traffic interface | picker in each *Live Traffic* card: *Auto* follows the WAN; any interface or network device (e.g. an xPON port such as `pon0` that also carries IPTV) can be picked; add up to four cards in *Customize* |
 | Customize dashboard | *Customize* button under the dashboard (or reset in System → JDCloud Athena Settings → Dashboard layout); saved in UCI (`/etc/config/carbon`) |
-| Custom logo | System → JDCloud Athena Settings → Logo (*Restore default* undoes it) |
 | LuCI's original status page | *Show detailed status* under the dashboard |
 
 ### Updating the theme

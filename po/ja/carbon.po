@@ -78,7 +78,7 @@ msgstr "2 分前"
 msgid "<1 min"
 msgstr "1 分未満"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "About this setting"
 msgstr "この設定について"
 
@@ -107,7 +107,7 @@ msgid "All settings"
 msgstr "すべての設定"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Appearance"
 msgstr "外観"
 
@@ -143,11 +143,11 @@ msgstr "キャンセル"
 msgid "CGNAT"
 msgstr "CGNAT"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Choose which pages appear in the Simple sidebar and arrange their order. Saved on this router across devices and firmware upgrades."
 msgstr "シンプルモードのサイドバーに表示するページと並び順を設定します。設定はルーターに保存され、デバイス間およびファームウェア更新後も維持されます。"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Choose which panels appear on Overview and arrange them in sections. Saved on this router across devices and firmware upgrades."
 msgstr "概要ページに表示するパネルとセクション構成を選択します。設定はルーターに保存され、デバイス間およびファームウェア更新後も維持されます。"
 
@@ -203,12 +203,8 @@ msgstr "メインモニター"
 msgid "CPU"
 msgstr "CPU"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Current logo"
-msgstr "現在のロゴ"
-
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize"
 msgstr "カスタマイズ"
 
@@ -220,12 +216,12 @@ msgstr "ダッシュボードをカスタマイズ"
 msgid "Customize menu"
 msgstr "メニューをカスタマイズ"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize on Overview"
 msgstr "概要でカスタマイズ"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize simple menu"
 msgstr "シンプルメニューをカスタマイズ"
 
@@ -233,7 +229,7 @@ msgstr "シンプルメニューをカスタマイズ"
 msgid "Dark"
 msgstr "ダーク"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Dashboard layout"
 msgstr "ダッシュボードのレイアウト"
 
@@ -241,7 +237,7 @@ msgstr "ダッシュボードのレイアウト"
 msgid "Default"
 msgstr "デフォルト"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Default dashboard layout restored."
 msgstr "デフォルトのダッシュボードレイアウトに戻しました。"
 
@@ -249,7 +245,7 @@ msgstr "デフォルトのダッシュボードレイアウトに戻しました
 msgid "Default route"
 msgstr "デフォルトルート"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Default simple menu restored."
 msgstr "デフォルトのシンプルメニューに戻しました。"
 
@@ -358,24 +354,24 @@ msgid "Internet & Network"
 msgstr "インターネットとネットワーク"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid dashboard layout."
 msgstr "無効なダッシュボードレイアウトです。"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid homepage setting."
 msgstr "ホームページの設定が無効です。"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid simple menu configuration."
 msgstr "無効なシンプルメニュー設定です。"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 #: root/usr/share/luci/menu.d/luci-theme-carbon.json
 msgid "JDCloud Athena Settings"
-msgstr "JDCloud Athena Settings"
+msgstr "JDCloud Athena の設定"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Keep at least one menu item."
@@ -416,14 +412,6 @@ msgstr "ロードアベレージ"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Log out"
 msgstr "ログアウト"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Logo"
-msgstr "ロゴ"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Logo saved."
-msgstr "ロゴを保存しました。"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Manage"
@@ -527,7 +515,7 @@ msgstr "最大 %s"
 msgid "Off"
 msgstr "オフ"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Off keeps the firmware homepage. On opens the overview with Carbon. The logo always opens the Carbon overview."
 msgstr "オフではファームウェアのホームページを使用します。オンでは Carbon パネル付きの概要を開きます。ロゴは常に Carbon の概要を開きます。"
 
@@ -557,10 +545,6 @@ msgstr "概要"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Password"
 msgstr "パスワード"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Permission denied. Log out and back in once to refresh settings permissions, then retry."
-msgstr "権限がありません。Carbon を更新した後、一度ログアウトして再ログインしてから、もう一度お試しください。"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Permission denied. Log out and log in again once after updating Carbon, then retry."
@@ -612,7 +596,7 @@ msgid "Resources"
 msgstr "リソース"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Restore default"
 msgstr "デフォルトに戻す"
 
@@ -624,12 +608,12 @@ msgstr "ルーター概要"
 msgid "Save"
 msgstr "保存"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Saved."
 msgstr "保存しました。"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Saving…"
 msgstr "保存しています…"
 
@@ -653,15 +637,11 @@ msgstr "詳細なステータスを表示"
 msgid "Show less"
 msgstr "表示を減らす"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Shown in the sidebar, on the login page, on the overview and as the browser icon. PNG, JPEG, WebP, GIF or SVG up to 256 KB; a square image of at least 128 × 128 pixels looks best. The logo is kept across firmware upgrades that keep settings."
-msgstr "サイドバー、ログインページ、概要ページ、ブラウザーのアイコンに表示されます。256 KB までの PNG、JPEG、WebP、GIF、SVG に対応しています。128 × 128 ピクセル以上の正方形の画像がおすすめです。ロゴはテーマの更新や設定を保持したファームウェア更新でも保持されます。"
-
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Simple"
 msgstr "シンプル"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Simple menu"
 msgstr "シンプルメニュー"
 
@@ -698,9 +678,9 @@ msgstr "静的アドレス"
 msgid "Storage"
 msgstr "ストレージ"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Switch to Carbon theme to customize the simple menu."
-msgstr "シンプルメニューをカスタマイズするには Carbon テーマに切り替えてください。"
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
+msgid "Switch to JDCloud Athena theme to customize the simple menu."
+msgstr "シンプルメニューをカスタマイズするには JDCloud Athena テーマに切り替えてください。"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "System"
@@ -713,22 +693,6 @@ msgstr "タブレット"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Temperature"
 msgstr "温度"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The default logo is restored."
-msgstr "デフォルトのロゴに戻しました。"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The logo must be at most 256 KB."
-msgstr "ロゴは 256 KB 以下にしてください。"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The uploaded file did not reach the router. Try again."
-msgstr "アップロードしたファイルがルーターに届きませんでした。もう一度お試しください。"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "This SVG contains scripts, event handlers, links or embedded documents and was rejected. Save it as a plain SVG or PNG."
-msgstr "この SVG にはスクリプト、イベントハンドラー、リンク、または埋め込み文書が含まれているため拒否されました。通常の SVG または PNG として保存し直してください。"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Traffic interface"
@@ -751,18 +715,10 @@ msgstr "不明なデバイス"
 msgid "Unmanaged"
 msgstr "管理なし"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Unsupported file. Use a PNG, JPEG, WebP, GIF or SVG image."
-msgstr "未対応のファイルです。PNG、JPEG、WebP、GIF、SVG の画像を使ってください。"
-
 #: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/carbon/topology.js
 msgid "Upload"
 msgstr "アップロード"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Upload logo…"
-msgstr "ロゴをアップロード…"
 
 #: htdocs/luci-static/carbon/topology.js
 msgid "Upstream gateway"
@@ -773,7 +729,7 @@ msgstr "上位ゲートウェイ"
 msgid "Uptime"
 msgstr "稼働時間"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Use Carbon as the homepage"
 msgstr "Carbon をホームページにする"
 
@@ -781,19 +737,19 @@ msgstr "Carbon をホームページにする"
 msgid "Used"
 msgstr "使用中"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using a custom dashboard layout."
 msgstr "カスタムのダッシュボードレイアウトを使用中です。"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using a custom simple menu."
 msgstr "カスタムのシンプルメニューを使用中です。"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using the default dashboard layout."
 msgstr "デフォルトのダッシュボードレイアウトを使用中です。"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using the default simple menu."
 msgstr "デフォルトのシンプルメニューを使用中です。"
 

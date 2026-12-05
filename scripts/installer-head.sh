@@ -27,6 +27,7 @@ FILE_PATHS="
 /www/luci-static/carbon
 /www/luci-static/resources/menu-carbon.js
 /www/luci-static/resources/carbon
+/www/luci-static/resources/view/system/jdcloud-athena.js
 /www/luci-static/resources/view/system/carbon-update.js
 /usr/share/ucode/luci/template/themes/carbon
 /usr/share/rpcd/acl.d/luci-theme-carbon.json
@@ -37,10 +38,8 @@ FILE_PATHS="
 /usr/share/carbon
 /usr/libexec/rpcd/luci.carbon_settings
 /usr/libexec/rpcd/luci.carbon_update
-/lib/upgrade/keep.d/luci-theme-carbon
 "
-# User data under the theme directory: the custom logo. Kept when a script-only
-# install becomes a package; removed on uninstall.
+# Remove remnants left by earlier releases that allowed logo uploads.
 CUSTOM_DIR=/www/luci-static/carbon/custom
 
 say() { printf '%s\n' "$*"; }
@@ -107,17 +106,16 @@ version_cmp() {
 }
 
 remove_files() {
-	for p in $FILE_PATHS; do
-		if [ "$p" = /www/luci-static/carbon ] && [ "${1:-}" != all ] && [ -d "${ROOT}${CUSTOM_DIR}" ]; then
-			find "${ROOT}${p}" -mindepth 1 -maxdepth 1 ! -name custom -exec rm -rf {} \;
-		else
-			rm -rf "${ROOT}${p}"
-		fi
-	done
+	for p in $FILE_PATHS; do rm -rf "${ROOT}${p}"; done
+}
+
+remove_old_logo() {
+	rm -rf "${ROOT}${CUSTOM_DIR}"
+	rm -f "${ROOT}/tmp/carbon-logo.upload"
 }
 
 remove_legacy_updater() {
-	rm -f "$ROOT/usr/share/rpcd/acl.d/luci-theme-carbon-update.json" "$ROOT/usr/libexec/rpcd/luci.carbon_update"
+	rm -f "$ROOT/www/luci-static/resources/view/system/carbon-update.js" "$ROOT/usr/share/rpcd/acl.d/luci-theme-carbon-update.json" "$ROOT/usr/libexec/rpcd/luci.carbon_update"
 	rm -rf "$ROOT/tmp/carbon-update"
 	if [ -z "$ROOT" ] && command -v uci >/dev/null 2>&1 && uci -q get carbon.update >/dev/null 2>&1; then uci -q delete carbon.update; uci commit carbon >/dev/null 2>&1 || :; fi
 }
@@ -224,6 +222,7 @@ do_install() {
 		die "Carbon is installed with $mgr; upgrade it without --files"
 	fi
 	[ "$native" = 1 ] || install_files
+	remove_old_logo
 	remove_legacy_updater
 	[ "$TRUST_KEY" != 1 ] || [ -z "$mgr" ] || trust_key "$mgr"
 	activate

@@ -31,11 +31,11 @@
 	--cb-danger: #e5484d;
 	--cb-danger-strong: #cf363c;
 
-	/* Carbon indigo — the one accent used for actions, focus and selection */
-	--cb-accent: #4762fe;
-	--cb-accent-strong: #3548dc;
-	--cb-accent-t: rgba(71, 98, 254, .11);
-	--cb-focus: rgba(71, 98, 254, .26);
+	/* JDCloud blue — shared by actions, focus and selection */
+	--cb-accent: #1677e8;
+	--cb-accent-strong: #0f5fc7;
+	--cb-accent-t: rgba(22, 119, 232, .12);
+	--cb-focus: rgba(22, 119, 232, .28);
 	--cb-on-accent: #ffffff;
 
 	/* surfaces */
@@ -97,10 +97,10 @@
 	--cb-danger: #dc2626;
 	--cb-danger-strong: #ef4444;
 
-	--cb-accent: #91a4ff;
-	--cb-accent-strong: #b1bdff;
-	--cb-accent-t: rgba(145, 164, 255, .17);
-	--cb-focus: rgba(145, 164, 255, .32);
+	--cb-accent: #60a5fa;
+	--cb-accent-strong: #93c5fd;
+	--cb-accent-t: rgba(96, 165, 250, .18);
+	--cb-focus: rgba(96, 165, 250, .32);
 	--cb-on-accent: #0e1024;
 
 	--cb-bg: #0c0d12;
@@ -324,8 +324,6 @@ form.inline { display: inline; margin: 0; }
 	border-radius: 0;
 	box-shadow: none;
 }
-/* uploaded logo: any aspect ratio, no brand-coloured glow */
-.cb-brand-logo[data-custom] { object-fit: contain; border-radius: 10px; box-shadow: none; }
 .cb-brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .cb-brand-text strong { font-size: 15px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cb-brand-text small { color: var(--cb-nav-fg-2); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -833,7 +831,16 @@ form.inline { display: inline; margin: 0; }
 	text-overflow: ellipsis;
 }
 .cb-title .cb-crumb { color: var(--cb-text-2); font-weight: 500; }
-.cb-title .cb-crumb-sep { width: 12px; height: 12px; color: var(--cb-text-3); flex: none; }
+.cb-title .cb-crumb-sep {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 12px;
+	height: 12px;
+	color: var(--cb-text-3);
+	flex: none;
+}
+.cb-title .cb-crumb-sep svg { display: block; width: 12px; height: 12px; }
 
 .cb-burger {
 	display: none;
@@ -953,7 +960,6 @@ body.cb-login {
 	border-radius: 0;
 	box-shadow: none;
 }
-.cb-login-logo[data-custom] { object-fit: contain; box-shadow: none; }
 .cb-login-brand h1 { margin: 16px 0 0; font-size: 24px; font-weight: 700; }
 
 .cb-login-card {
@@ -1533,7 +1539,7 @@ input:where([type="submit"], [type="button"], [type="reset"]):focus-visible { ou
 	--btn-ring: transparent;
 }
 
-/* primary: solid Carbon indigo */
+/* primary: solid JDCloud blue */
 .btn.primary,
 .btn.important,
 .cbi-button-apply,
@@ -2358,6 +2364,33 @@ div.cbi-value var.cbi-tooltip-container,
 div.cbi-value var.cbi-tooltip-container .cbi-tooltip,
 .td.cbi-value-field var.cbi-tooltip-container .cbi-tooltip { white-space: normal; }
 
+
+/* Keep the native interface port diagram complete on narrow screens. */
+@media (max-width: 600px) {
+	#cbi-network-interface .ifacebox {
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		white-space: normal;
+	}
+	#cbi-network-interface .ifacebox-body {
+		min-width: 0;
+		white-space: normal;
+	}
+	#cbi-network-interface .ifacebox-body > span:nth-child(2) {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		max-width: 100%;
+		white-space: normal;
+		vertical-align: middle;
+	}
+	#cbi-network-interface .ifacebox-body > span:nth-child(2) .cbi-tooltip-container {
+		flex: none;
+	}
+}
 /* ==========================================================================
    13. Modal dialogs & change list
    ========================================================================== */
@@ -2759,7 +2792,6 @@ textarea#syslog {
 .cb-hero-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .cb-hero-icon { width: 52px; height: 52px; flex: none; }
 .cb-hero-icon :is(svg, img) { width: 100%; height: 100%; display: block; }
-.cb-hero-icon.custom { width: 52px; height: 52px; }
 .cb-hero-icon img { object-fit: contain; border-radius: 12px; }
 .cb-hero-icon img.cb-jd-logo { border-radius: 0; }
 .cb-hero-text { min-width: 0; }
@@ -2966,6 +2998,9 @@ textarea#syslog {
 .cb-list-title { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cb-list-sub { color: var(--cb-text-2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cb-list-aside { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; color: var(--cb-text-2); font-size: 12px; }
+.cb-device-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; }
+.cb-device-tags { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 5px; }
+.cb-device-source { color: var(--cb-text-2); line-height: 1.4; }
 .cb-mono { font-family: var(--cb-mono); font-size: 12px; letter-spacing: -.01em; }
 .cb-empty { padding: 26px 0 18px; text-align: center; color: var(--cb-text-2); font-size: 13px; }
 
@@ -3801,7 +3836,6 @@ button.cb-topo-node:active { transform: scale(.985); }
 	flex: none;
 	filter: none;
 }
-.cb-topo-logo.custom { filter: none; }
 .cb-topo-logo :is(svg, img) { width: 100%; height: 100%; display: block; object-fit: contain; border-radius: 10px; }
 .cb-topo-logo img.cb-jd-logo { border-radius: 0; }
 
@@ -4229,6 +4263,17 @@ body:has(#maincontent .table) { --cb-content-max: var(--cb-content-wide); }
 }
 
 @media (max-width: 1023px) {
+	html, body { overscroll-behavior-x: none; }
+	body.cb-nav-open {
+		overflow: hidden;
+		touch-action: pan-y pinch-zoom;
+		overscroll-behavior: none;
+	}
+	.cb-sidebar,
+	.cb-sidebar .cb-nav {
+		touch-action: pan-y pinch-zoom;
+		overscroll-behavior: contain;
+	}
 	.cb-sidebar { transform: translateX(calc(-100% - var(--cb-gutter) * 2)); }
 	body.cb-nav-open .cb-sidebar { transform: none; }
 	.cb-collapse { display: none; }
@@ -4330,9 +4375,32 @@ body:has(#maincontent .table) { --cb-content-max: var(--cb-content-wide); }
 	/* keep device names readable: Wi‑Fi tag shrinks to its icon (details stay in the tooltip) */
 	.cb-tag-wifi .cb-tag-text { display: none; }
 	.cb-tag-wifi svg { margin-right: 0; }
-	/* source/lease text gets its own line so badges cannot crowd out the name */
-	.cb-clients .cb-device-source { display: block; }
-	.cb-clients .cb-list-aside { max-width: 55%; }
+	/* Give the hostname and IP the full second column. Put connection badges and
+	   lease details below it so the rates and metadata never fight for width. */
+	.cb-clients .cb-list > li:not(.cb-empty) {
+		display: grid;
+		grid-template-columns: 40px minmax(0, 1fr);
+		align-items: center;
+		column-gap: 12px;
+		row-gap: 3px;
+	}
+	.cb-clients .cb-list > li:not(.cb-empty) > .cb-avatar {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		align-self: center;
+	}
+	.cb-clients .cb-list > li:not(.cb-empty) > .cb-list-main { grid-column: 2; grid-row: 1; }
+	.cb-clients .cb-list > li:not(.cb-empty) > .cb-list-aside {
+		grid-column: 2;
+		grid-row: 2;
+		align-items: flex-start;
+		max-width: none;
+		text-align: left;
+	}
+	.cb-clients .cb-device-meta { align-items: flex-start; width: 100%; gap: 3px; }
+	.cb-clients .cb-device-tags { justify-content: flex-start; }
+	.cb-clients .cb-device-source { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+	.cb-clients .cb-device-rates { gap: 2px 10px; }
 
 	#view > h2, .cbi-map > h2, h2[name="content"] { font-size: 24px; }
 
@@ -4553,20 +4621,6 @@ body:has(#maincontent .table) { --cb-content-max: var(--cb-content-wide); }
 	.cb-settings .cb-set-control { flex: 1 1 100%; justify-content: flex-start; }
 	.cb-settings .cb-settings-actions { justify-content: flex-start; }
 }
-
-/* Logo */
-.cb-logo-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.cb-logo-preview {
-	width: 44px;
-	height: 44px;
-	flex: none;
-	object-fit: contain;
-	padding: 4px;
-	border-radius: 12px;
-	background: var(--cb-fill);
-	border: 1px solid var(--cb-border);
-}
-.cb-logo-actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; min-width: 0; }
 
 /* "?" toggletip next to a heading: hover / keyboard focus shows, click pins */
 .cb-hint { position: relative; display: inline-flex; }

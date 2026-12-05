@@ -1,10 +1,9 @@
 {
   "luci-theme-carbon-settings": {
-    "description": "JDCloud Athena theme settings: logo, homepage, dashboard and simple menu",
+    "description": "JDCloud Athena theme settings: homepage, dashboard and simple menu",
     "read": { "ubus": { "luci.carbon_settings": [ "settings" ] } },
     "write": {
-      "ubus": { "luci.carbon_settings": [ "logo", "set_default_home", "set_dashboard", "set_simple_menu" ] },
-      "file": { "/tmp/carbon-logo.upload": [ "write" ] }
+      "ubus": { "luci.carbon_settings": [ "set_default_home", "set_dashboard", "set_simple_menu" ] }
     }
   }
 }

@@ -78,7 +78,7 @@ msgstr "2 phút trước"
 msgid "<1 min"
 msgstr "<1 phút"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "About this setting"
 msgstr "Về cài đặt này"
 
@@ -107,7 +107,7 @@ msgid "All settings"
 msgstr "Tất cả cài đặt"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Appearance"
 msgstr "Giao diện"
 
@@ -143,11 +143,11 @@ msgstr "Hủy"
 msgid "CGNAT"
 msgstr "CGNAT"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Choose which pages appear in the Simple sidebar and arrange their order. Saved on this router across devices and firmware upgrades."
 msgstr "Chọn các trang hiển thị ở thanh bên Đơn giản và sắp xếp thứ tự. Được lưu trên router, đồng bộ giữa các thiết bị và giữ nguyên khi nâng cấp firmware."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Choose which panels appear on Overview and arrange them in sections. Saved on this router across devices and firmware upgrades."
 msgstr "Chọn các bảng hiển thị trên trang Tổng quan và sắp xếp theo nhóm. Được lưu trên router, đồng bộ giữa các thiết bị và giữ nguyên khi nâng cấp firmware."
 
@@ -203,12 +203,8 @@ msgstr "Giám sát chính"
 msgid "CPU"
 msgstr "CPU"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Current logo"
-msgstr "Logo hiện tại"
-
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize"
 msgstr "Tùy chỉnh"
 
@@ -220,12 +216,12 @@ msgstr "Tùy chỉnh bảng điều khiển"
 msgid "Customize menu"
 msgstr "Tùy chỉnh menu"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize on Overview"
 msgstr "Tùy chỉnh tại Tổng quan"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize simple menu"
 msgstr "Tùy chỉnh menu đơn giản"
 
@@ -233,7 +229,7 @@ msgstr "Tùy chỉnh menu đơn giản"
 msgid "Dark"
 msgstr "Tối"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Dashboard layout"
 msgstr "Bố cục bảng điều khiển"
 
@@ -241,7 +237,7 @@ msgstr "Bố cục bảng điều khiển"
 msgid "Default"
 msgstr "Mặc định"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Default dashboard layout restored."
 msgstr "Đã khôi phục bố cục bảng điều khiển mặc định."
 
@@ -249,7 +245,7 @@ msgstr "Đã khôi phục bố cục bảng điều khiển mặc định."
 msgid "Default route"
 msgstr "Tuyến mặc định"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Default simple menu restored."
 msgstr "Đã khôi phục menu đơn giản mặc định."
 
@@ -358,24 +354,24 @@ msgid "Internet & Network"
 msgstr "Internet và mạng"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid dashboard layout."
 msgstr "Bố cục bảng điều khiển không hợp lệ."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid homepage setting."
 msgstr "Cài đặt trang chủ không hợp lệ."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid simple menu configuration."
 msgstr "Cấu hình menu đơn giản không hợp lệ."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 #: root/usr/share/luci/menu.d/luci-theme-carbon.json
 msgid "JDCloud Athena Settings"
-msgstr "JDCloud Athena Settings"
+msgstr "Cài đặt JDCloud Athena"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Keep at least one menu item."
@@ -416,14 +412,6 @@ msgstr "Tải trung bình"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Log out"
 msgstr "Đăng xuất"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Logo"
-msgstr "Logo"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Logo saved."
-msgstr "Đã lưu logo."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Manage"
@@ -527,7 +515,7 @@ msgstr "trên tối đa %s"
 msgid "Off"
 msgstr "Tắt"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Off keeps the firmware homepage. On opens the overview with Carbon. The logo always opens the Carbon overview."
 msgstr "Tắt để giữ trang chủ của firmware. Bật để mở trang tổng quan có Carbon. Logo luôn mở trang tổng quan Carbon."
 
@@ -557,10 +545,6 @@ msgstr "Tổng quan"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Password"
 msgstr "Mật khẩu"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Permission denied. Log out and back in once to refresh settings permissions, then retry."
-msgstr "Không có quyền. Sau khi cập nhật Carbon, hãy đăng xuất và đăng nhập lại một lần rồi thử lại."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Permission denied. Log out and log in again once after updating Carbon, then retry."
@@ -612,7 +596,7 @@ msgid "Resources"
 msgstr "Tài nguyên"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Restore default"
 msgstr "Khôi phục mặc định"
 
@@ -624,12 +608,12 @@ msgstr "Tổng quan router"
 msgid "Save"
 msgstr "Lưu"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Saved."
 msgstr "Đã lưu."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Saving…"
 msgstr "Đang lưu…"
 
@@ -653,15 +637,11 @@ msgstr "Hiện trạng thái chi tiết"
 msgid "Show less"
 msgstr "Thu gọn"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Shown in the sidebar, on the login page, on the overview and as the browser icon. PNG, JPEG, WebP, GIF or SVG up to 256 KB; a square image of at least 128 × 128 pixels looks best. The logo is kept across firmware upgrades that keep settings."
-msgstr "Hiển thị ở thanh bên, trang đăng nhập, trang tổng quan và biểu tượng trình duyệt. PNG, JPEG, WebP, GIF hoặc SVG tối đa 256 KB; ảnh vuông ít nhất 128 × 128 điểm ảnh trông đẹp nhất. Logo được giữ lại khi cập nhật giao diện và nâng cấp firmware có giữ cài đặt."
-
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Simple"
 msgstr "Đơn giản"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Simple menu"
 msgstr "Menu đơn giản"
 
@@ -698,9 +678,9 @@ msgstr "Địa chỉ tĩnh"
 msgid "Storage"
 msgstr "Lưu trữ"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Switch to Carbon theme to customize the simple menu."
-msgstr "Chuyển sang giao diện Carbon để tùy chỉnh menu đơn giản."
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
+msgid "Switch to JDCloud Athena theme to customize the simple menu."
+msgstr "Chuyển sang giao diện JDCloud Athena để tùy chỉnh menu đơn giản."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "System"
@@ -713,22 +693,6 @@ msgstr "Máy tính bảng"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Temperature"
 msgstr "Nhiệt độ"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The default logo is restored."
-msgstr "Đã khôi phục logo mặc định."
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The logo must be at most 256 KB."
-msgstr "Logo tối đa 256 KB."
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The uploaded file did not reach the router. Try again."
-msgstr "Tệp tải lên không đến được router. Hãy thử lại."
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "This SVG contains scripts, event handlers, links or embedded documents and was rejected. Save it as a plain SVG or PNG."
-msgstr "Tệp SVG này chứa script, trình xử lý sự kiện, liên kết hoặc tài liệu nhúng nên bị từ chối. Hãy lưu thành SVG thường hoặc PNG."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Traffic interface"
@@ -751,18 +715,10 @@ msgstr "Thiết bị không rõ"
 msgid "Unmanaged"
 msgstr "Không quản lý"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Unsupported file. Use a PNG, JPEG, WebP, GIF or SVG image."
-msgstr "Tệp không được hỗ trợ. Hãy dùng ảnh PNG, JPEG, WebP, GIF hoặc SVG."
-
 #: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/carbon/topology.js
 msgid "Upload"
 msgstr "Tải lên"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Upload logo…"
-msgstr "Tải logo lên…"
 
 #: htdocs/luci-static/carbon/topology.js
 msgid "Upstream gateway"
@@ -773,7 +729,7 @@ msgstr "Gateway cấp trên"
 msgid "Uptime"
 msgstr "Thời gian hoạt động"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Use Carbon as the homepage"
 msgstr "Dùng Carbon làm trang chủ"
 
@@ -781,19 +737,19 @@ msgstr "Dùng Carbon làm trang chủ"
 msgid "Used"
 msgstr "Đã dùng"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using a custom dashboard layout."
 msgstr "Đang dùng bố cục bảng điều khiển tùy chỉnh."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using a custom simple menu."
 msgstr "Đang dùng menu đơn giản tùy chỉnh."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using the default dashboard layout."
 msgstr "Đang dùng bố cục bảng điều khiển mặc định."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using the default simple menu."
 msgstr "Đang dùng menu đơn giản mặc định."
 

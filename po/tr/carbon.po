@@ -78,7 +78,7 @@ msgstr "2 dk önce"
 msgid "<1 min"
 msgstr "<1 dk"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "About this setting"
 msgstr "Bu ayar hakkında"
 
@@ -107,7 +107,7 @@ msgid "All settings"
 msgstr "Tüm ayarlar"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Appearance"
 msgstr "Görünüm"
 
@@ -143,11 +143,11 @@ msgstr "İptal"
 msgid "CGNAT"
 msgstr "CGNAT"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Choose which pages appear in the Simple sidebar and arrange their order. Saved on this router across devices and firmware upgrades."
 msgstr "Basit kenar çubuğunda hangi sayfaların görüneceğini seçin ve sırasını düzenleyin. Cihazlar arasında ve yazılım güncellemelerinde yönlendiricide saklanır."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Choose which panels appear on Overview and arrange them in sections. Saved on this router across devices and firmware upgrades."
 msgstr "Genel bakış sayfasında hangi panellerin görüneceğini seçin ve bölümler halinde düzenleyin. Cihazlar arasında ve yazılım güncellemelerinde yönlendiricide saklanır."
 
@@ -203,12 +203,8 @@ msgstr "Temel izleme"
 msgid "CPU"
 msgstr "CPU"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Current logo"
-msgstr "Geçerli logo"
-
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize"
 msgstr "Özelleştir"
 
@@ -220,12 +216,12 @@ msgstr "Panoyu özelleştir"
 msgid "Customize menu"
 msgstr "Menüyü özelleştir"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize on Overview"
 msgstr "Genel bakış sayfasında özelleştir"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize simple menu"
 msgstr "Basit menüyü özelleştir"
 
@@ -233,7 +229,7 @@ msgstr "Basit menüyü özelleştir"
 msgid "Dark"
 msgstr "Koyu"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Dashboard layout"
 msgstr "Pano düzeni"
 
@@ -241,7 +237,7 @@ msgstr "Pano düzeni"
 msgid "Default"
 msgstr "Varsayılan"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Default dashboard layout restored."
 msgstr "Varsayılan pano düzeni geri yüklendi."
 
@@ -249,7 +245,7 @@ msgstr "Varsayılan pano düzeni geri yüklendi."
 msgid "Default route"
 msgstr "Varsayılan rota"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Default simple menu restored."
 msgstr "Varsayılan basit menü geri yüklendi."
 
@@ -358,24 +354,24 @@ msgid "Internet & Network"
 msgstr "İnternet ve ağ"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid dashboard layout."
 msgstr "Geçersiz pano düzeni."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid homepage setting."
 msgstr "Geçersiz ana sayfa ayarı."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid simple menu configuration."
 msgstr "Geçersiz basit menü yapılandırması."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 #: root/usr/share/luci/menu.d/luci-theme-carbon.json
 msgid "JDCloud Athena Settings"
-msgstr "JDCloud Athena Settings"
+msgstr "JDCloud Athena Ayarları"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Keep at least one menu item."
@@ -416,14 +412,6 @@ msgstr "Ortalama yük"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Log out"
 msgstr "Oturumu kapat"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Logo"
-msgstr "Logo"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Logo saved."
-msgstr "Logo kaydedildi."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Manage"
@@ -527,7 +515,7 @@ msgstr "en fazla %s"
 msgid "Off"
 msgstr "Kapalı"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Off keeps the firmware homepage. On opens the overview with Carbon. The logo always opens the Carbon overview."
 msgstr "Kapalıyken ürün yazılımının ana sayfası korunur. Açıkken Carbon içeren genel bakış açılır. Logo her zaman Carbon genel bakışını açar."
 
@@ -557,10 +545,6 @@ msgstr "Genel bakış"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Password"
 msgstr "Parola"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Permission denied. Log out and back in once to refresh settings permissions, then retry."
-msgstr "İzin reddedildi. Carbon'u güncelledikten sonra bir kez oturumu kapatıp yeniden açın, sonra tekrar deneyin."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Permission denied. Log out and log in again once after updating Carbon, then retry."
@@ -612,7 +596,7 @@ msgid "Resources"
 msgstr "Kaynaklar"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Restore default"
 msgstr "Varsayılana dön"
 
@@ -624,12 +608,12 @@ msgstr "Yönlendirici özeti"
 msgid "Save"
 msgstr "Kaydet"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Saved."
 msgstr "Kaydedildi."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Saving…"
 msgstr "Kaydediliyor…"
 
@@ -653,15 +637,11 @@ msgstr "Ayrıntılı durumu göster"
 msgid "Show less"
 msgstr "Daha az göster"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Shown in the sidebar, on the login page, on the overview and as the browser icon. PNG, JPEG, WebP, GIF or SVG up to 256 KB; a square image of at least 128 × 128 pixels looks best. The logo is kept across firmware upgrades that keep settings."
-msgstr "Kenar çubuğunda, giriş sayfasında, genel bakışta ve tarayıcı simgesi olarak gösterilir. En fazla 256 KB PNG, JPEG, WebP, GIF veya SVG; en az 128 × 128 piksel kare bir görsel en iyi sonucu verir. Logo, tema güncellemelerinde ve ayarları koruyan donanım yazılımı yükseltmelerinde korunur."
-
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Simple"
 msgstr "Basit"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Simple menu"
 msgstr "Basit menü"
 
@@ -698,9 +678,9 @@ msgstr "Statik adres"
 msgid "Storage"
 msgstr "Depolama"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Switch to Carbon theme to customize the simple menu."
-msgstr "Basit menüyü özelleştirmek için Carbon temasına geçin."
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
+msgid "Switch to JDCloud Athena theme to customize the simple menu."
+msgstr "Basit menüyü özelleştirmek için JDCloud Athena temasına geçin."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "System"
@@ -713,22 +693,6 @@ msgstr "Tablet"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Temperature"
 msgstr "Sıcaklık"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The default logo is restored."
-msgstr "Varsayılan logo geri yüklendi."
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The logo must be at most 256 KB."
-msgstr "Logo en fazla 256 KB olmalıdır."
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The uploaded file did not reach the router. Try again."
-msgstr "Yüklenen dosya yönlendiriciye ulaşmadı. Tekrar deneyin."
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "This SVG contains scripts, event handlers, links or embedded documents and was rejected. Save it as a plain SVG or PNG."
-msgstr "Bu SVG betik, olay işleyicisi, bağlantı veya gömülü belge içerdiği için reddedildi. Düz SVG veya PNG olarak kaydedin."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Traffic interface"
@@ -751,18 +715,10 @@ msgstr "Bilinmeyen cihaz"
 msgid "Unmanaged"
 msgstr "Yönetilmiyor"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Unsupported file. Use a PNG, JPEG, WebP, GIF or SVG image."
-msgstr "Desteklenmeyen dosya. PNG, JPEG, WebP, GIF veya SVG görsel kullanın."
-
 #: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/carbon/topology.js
 msgid "Upload"
 msgstr "Yükleme"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Upload logo…"
-msgstr "Logo yükle…"
 
 #: htdocs/luci-static/carbon/topology.js
 msgid "Upstream gateway"
@@ -773,7 +729,7 @@ msgstr "Üst ağ geçidi"
 msgid "Uptime"
 msgstr "Çalışma süresi"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Use Carbon as the homepage"
 msgstr "Carbon’u ana sayfa olarak kullan"
 
@@ -781,19 +737,19 @@ msgstr "Carbon’u ana sayfa olarak kullan"
 msgid "Used"
 msgstr "Kullanılan"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using a custom dashboard layout."
 msgstr "Özel pano düzeni kullanılıyor."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using a custom simple menu."
 msgstr "Özel basit menü kullanılıyor."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using the default dashboard layout."
 msgstr "Varsayılan pano düzeni kullanılıyor."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using the default simple menu."
 msgstr "Varsayılan basit menü kullanılıyor."
 

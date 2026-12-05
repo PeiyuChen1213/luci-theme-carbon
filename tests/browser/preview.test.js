@@ -1244,29 +1244,6 @@ test('bundled catalogues translate the shell and fit the sidebar', async () => {
 	}
 });
 
-test('a custom logo replaces the sidebar logo and the dashboard hero icon', async () => {
-	/* the theme header marks an uploaded logo with data-custom */
-	const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-	await ctx2.route('**/preview/index.html*', async (route) => {
-		const res = await route.fetch();
-		const body = (await res.text()).replace('<img class="cb-brand-logo" src="../htdocs/luci-static/carbon/logo.svg" alt="">',
-			'<img class="cb-brand-logo" src="../htdocs/luci-static/carbon/logo.svg?v=1" alt="" data-custom>');
-		await route.fulfill({ response: res, body });
-	});
-	const p2 = await ctx2.newPage();
-	await p2.goto(base + '/src/preview/index.html?lang=en');
-	await dashboardReady(p2);
-	const hero = await p2.evaluate(() => {
-		const img = document.querySelector('.cb-hero-icon.custom img');
-		const brand = document.querySelector('.cb-brand-logo');
-		return { src: img && img.getAttribute('src'), fit: getComputedStyle(brand).objectFit, shadow: getComputedStyle(brand).boxShadow };
-	});
-	assert.equal(hero.src, '../htdocs/luci-static/carbon/logo.svg?v=1');
-	assert.equal(hero.fit, 'contain');
-	assert.equal(hero.shadow, 'none');
-	await ctx2.close();
-});
-
 test('Open-Box channel radio dots stay inside their inputs', async () => {
 	// Open-Box v0.1.457 main.js resets these inputs to position:static.
 	// Its stylesheet is injected after the theme, as on the real LuCI page.
@@ -1965,13 +1942,13 @@ test('lease table avatars stay in the hostname column when hostnames are IP addr
 	}
 });
 
-test('settings page: retained appearance and customization controls render cleanly', async () => {
+test('settings page: Athena customization controls render without logo upload controls', async () => {
 	for (const width of [1200, 390]) {
 		const { page, context, errors } = await open('/src/tests/fixtures/settings.html', { width });
 		try {
 			await page.waitForSelector('body[data-ready]');
 			assert.equal(await page.getByText('JDCloud Athena Settings', { exact: true }).count(), 1);
-			assert.equal(await page.locator('.cb-logo-actions').count(), 1);
+			assert.equal(await page.locator('.cb-logo-actions, #carbon-logo-file').count(), 0);
 			assert.equal(await page.locator('.cb-settings-actions').count(), 2);
 			const stray = await page.evaluate(() => [...document.querySelectorAll('#view *')].flatMap((el) => [...el.childNodes])
 				.filter((n) => n.nodeType === 3 && /^(null|undefined)$/.test(n.textContent.trim())).length);
@@ -1989,7 +1966,6 @@ test('settings page: device traffic source is automatic and has no setting', asy
 			assert.equal(await page.locator('#carbon-traffic-source').count(), 0);
 			assert.equal(await page.getByText('流量数据源', { exact: true }).count(), 0);
 			assert.equal(await page.getByText('Traffic source', { exact: true }).count(), 0);
-			assert.ok(await page.locator('.cb-logo-actions').isVisible(), 'appearance settings remain available');
 			assert.deepEqual(errors, []);
 		} finally { await context.close(); }
 	}

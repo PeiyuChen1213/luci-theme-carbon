@@ -124,8 +124,6 @@
 	border-radius: 0;
 	box-shadow: none;
 }
-/* uploaded logo: any aspect ratio, no brand-coloured glow */
-.cb-brand-logo[data-custom] { object-fit: contain; border-radius: 10px; box-shadow: none; }
 .cb-brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .cb-brand-text strong { font-size: 15px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cb-brand-text small { color: var(--cb-nav-fg-2); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -633,7 +631,16 @@
 	text-overflow: ellipsis;
 }
 .cb-title .cb-crumb { color: var(--cb-text-2); font-weight: 500; }
-.cb-title .cb-crumb-sep { width: 12px; height: 12px; color: var(--cb-text-3); flex: none; }
+.cb-title .cb-crumb-sep {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 12px;
+	height: 12px;
+	color: var(--cb-text-3);
+	flex: none;
+}
+.cb-title .cb-crumb-sep svg { display: block; width: 12px; height: 12px; }
 
 .cb-burger {
 	display: none;

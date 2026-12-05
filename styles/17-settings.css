@@ -66,20 +66,6 @@
 	.cb-settings .cb-settings-actions { justify-content: flex-start; }
 }
 
-/* Logo */
-.cb-logo-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.cb-logo-preview {
-	width: 44px;
-	height: 44px;
-	flex: none;
-	object-fit: contain;
-	padding: 4px;
-	border-radius: 12px;
-	background: var(--cb-fill);
-	border: 1px solid var(--cb-border);
-}
-.cb-logo-actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; min-width: 0; }
-
 /* "?" toggletip next to a heading: hover / keyboard focus shows, click pins */
 .cb-hint { position: relative; display: inline-flex; }
 .cb-hint-btn {

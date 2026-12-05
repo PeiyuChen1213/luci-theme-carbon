@@ -10,7 +10,7 @@ LUCI_DEPENDS:=+luci-base
 LUCI_PKGARCH:=all
 
 PKG_VERSION:=1.2.2
-PKG_RELEASE:=10
+PKG_RELEASE:=19
 PKG_LICENSE:=Apache-2.0
 
 # Keep modern CSS/JS intact (csstidy/jsmin do not understand
@@ -41,8 +41,11 @@ endef
 define Package/luci-theme-carbon/postinst
 #!/bin/sh
 [ -n "$${IPKG_INSTROOT}" ] || {
-	rm -f /usr/share/rpcd/acl.d/luci-theme-carbon-update.json /usr/libexec/rpcd/luci.carbon_update
+	# Drop the former per-router logo override; Athena uses its packaged artwork.
+	rm -rf /www/luci-static/carbon/custom /tmp/carbon-logo.upload
+	rm -f /www/luci-static/resources/view/system/carbon-update.js /usr/share/rpcd/acl.d/luci-theme-carbon-update.json /usr/libexec/rpcd/luci.carbon_update /tmp/luci-indexcache*
 	rm -rf /tmp/carbon-update
+	rm -rf /tmp/luci-modulecache
 	if command -v uci >/dev/null 2>&1 && uci -q get carbon.update >/dev/null 2>&1; then uci -q delete carbon.update; uci commit carbon >/dev/null 2>&1 || :; fi
 	[ ! -x /etc/init.d/rpcd ] || /etc/init.d/rpcd reload >/dev/null 2>&1 || :
 }

@@ -13,7 +13,6 @@ function createEnv({
 	catalogue = null,
 	reducedMotion = false,
 	hasResizeObserver = true,
-	customLogoSrc = null,
 	hasAnimate = true,
 	hasCanvas = true
 } = {}) {
@@ -241,18 +240,6 @@ function createEnv({
 	const body = makeElement('body');
 	rootEl.appendChild(body);
 
-	let customLogoEl = null;
-	const setCustomLogo = (src) => {
-		if (src == null) {
-			customLogoEl = null;
-			return;
-		}
-		customLogoEl = makeElement('img');
-		customLogoEl.className = 'cb-brand-logo';
-		customLogoEl.setAttribute('data-custom', '');
-		customLogoEl.setAttribute('src', src);
-	};
-	if (customLogoSrc != null) setCustomLogo(customLogoSrc);
 
 	const rmListeners = new Map();
 	const rmMql = {
@@ -286,7 +273,7 @@ function createEnv({
 		documentElement: rootEl,
 		body,
 		get hidden() { return state.hidden; },
-		querySelector: (sel) => (sel === '.cb-brand-logo[data-custom]' ? customLogoEl : null),
+		querySelector: () => null,
 		getElementById: () => null,
 		createElement: (tag) => makeElement(tag, null),
 		createElementNS: (ns, tag) => makeElement(tag, ns),
@@ -329,7 +316,6 @@ function createEnv({
 		resizeObservers,
 		animations,
 		canvasOps,
-		setCustomLogo,
 		setReducedMotion(val) {
 			state.reducedMotion = !!val;
 			dispatchFrom(rmListeners, 'change', { type: 'change', matches: state.reducedMotion });
@@ -1833,14 +1819,6 @@ test('TopologyPanel updates DOM in-place without rebuilding skeleton, uses .cb-t
 	assert.equal(topoCount.textContent, '');
 	assert.equal(panel.statusEl.className, 'cb-pill sm off');
 
-	// Custom brand logo uses <img> instead of C.logo()
-	const customEnv = createEnv({ customLogoSrc: '/luci-static/carbon/custom-logo.png' });
-	const customPanel = new customEnv.C.TopologyPanel();
-	customPanel.render(samplePanelModel(customEnv.C.topologyModel, { extraWan: false, tunnel: false }));
-	const logoWrap = oneByClass(customPanel.el, 'cb-topo-logo');
-	assert.ok(logoWrap.classList.contains('custom'));
-	assert.equal(logoWrap.children[0].tagName, 'IMG');
-	assert.equal(logoWrap.children[0].getAttribute('src'), '/luci-static/carbon/custom-logo.png');
 
 	panel.destroy();
 	customPanel.destroy();
@@ -2108,67 +2086,6 @@ test('TopologyPanel is a strict no-op after destroy() and cleans up matchMedia c
 	assert.equal(panel.wireRaf, 0);
 	assert.equal(panel.flowRaf, 0, 'post-destroy calls never restart canvas flow loop');
 	assert.equal(panel.countEl.textContent, prevCountText, 'post-destroy render does not mutate DOM');
-});
-
-test('TopologyPanel validates custom brand logo src and syncs logo in-place without rebuilding skeleton', () => {
-	const env = createEnv({ customLogoSrc: '' });
-	const { C, document } = env;
-	const panel = new C.TopologyPanel();
-	document.body.appendChild(panel.el);
-
-	const m = samplePanelModel(C.topologyModel, { extraWan: false, tunnel: false });
-	panel.render(m);
-
-	const snapRouter = panel.nodes.router;
-	const snapLogo = panel.nodes.routerIco;
-
-	// Empty src falls back to C.logo()
-	assert.equal(snapLogo.classList.contains('custom'), false);
-	assert.equal(snapLogo.children.length, 0);
-	assert.ok(snapLogo.innerHTML.includes('<svg'), 'empty custom logo src falls back to C.logo()');
-
-	// Unsafe schemes fall back to C.logo() without rebuilding skeleton
-	for (const badSrc of [
-		'   ',
-		'javascript:alert(1)',
-		'JaVaScRiPt:alert(1)',
-		'java\tscript:alert(1)',
-		'vbscript:msgbox(1)',
-		'data:text/html,<script>alert(1)</script>',
-		'data:application/javascript,alert(1)'
-	]) {
-		env.setCustomLogo(badSrc);
-		panel.render(m);
-		assert.strictEqual(panel.nodes.router, snapRouter, 'logo sync does not rebuild skeleton');
-		assert.equal(snapLogo.classList.contains('custom'), false, `rejects unsafe custom logo: ${badSrc}`);
-		assert.equal(snapLogo.children.length, 0);
-		assert.ok(snapLogo.innerHTML.includes('<svg'));
-	}
-
-	// Safe custom URLs & safe data:image/* URIs switch in-place without skeleton rebuild
-	for (const goodSrc of [
-		'/luci-static/carbon/custom-logo.png',
-		'/luci-static/carbon/custom-logo-2.webp?v=2',
-		'data:image/png;base64,iVBORw0KGgo=',
-		'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg"/>'
-	]) {
-		env.setCustomLogo(goodSrc);
-		panel.render(m);
-		assert.strictEqual(panel.nodes.router, snapRouter, 'updating custom logo preserves skeleton');
-		assert.equal(snapLogo.classList.contains('custom'), true, `accepts safe custom logo: ${goodSrc}`);
-		assert.equal(snapLogo.children.length, 1);
-		assert.equal(snapLogo.children[0].tagName, 'IMG');
-		assert.equal(snapLogo.children[0].getAttribute('src'), goodSrc);
-	}
-
-	// Removing custom logo reverts cleanly in-place to C.logo()
-	env.setCustomLogo(null);
-	panel.render(m);
-	assert.strictEqual(panel.nodes.router, snapRouter);
-	assert.equal(snapLogo.classList.contains('custom'), false);
-	assert.equal(snapLogo.children.length, 0);
-	assert.ok(snapLogo.innerHTML.includes('<svg'));
-	panel.destroy();
 });
 
 test('TopologyPanel treats XSS-like strings in hostname, ssid, iface and port as literal textContent', () => {

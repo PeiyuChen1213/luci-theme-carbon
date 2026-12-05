@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- Renders view/system/carbon-update.js with minimal LuCI stand-ins (E, rpc …)
+<!-- Renders view/system/jdcloud-athena.js with minimal LuCI stand-ins (E, rpc …)
      for the browser tests; served from /src/ by tests/browser/preview.test.js. -->
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="../../htdocs/luci-static/carbon/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../../htdocs/luci-static/carbon/router-logo.png" type="image/png">
 <script src="../../htdocs/luci-static/carbon/i18n/zh-cn.js"></script>
 <link rel="stylesheet" href="../../htdocs/luci-static/carbon/carbon.css">
 <script src="../../htdocs/luci-static/carbon/carbon.js"></script>
@@ -30,18 +30,18 @@ function E(tag, attrs, children) {
 const params = new URLSearchParams(location.search);
 if (params.has('native')) window.Carbon = null;
 const L = { hasViewPermission: () => !params.has('readonly'), env: { cgi_base: '/cgi-bin' }, url: (...parts) => '/' + parts.join('/') };
-const data = { default_home: false, dashboard_custom: true, simple_menu_custom: true, logo: '../../htdocs/luci-static/carbon/logo.svg' };
+const data = { default_home: false, dashboard_custom: true, simple_menu_custom: true };
 const requests = [];
 const stubs = {
 	view: { extend: (o) => o }, rpc: { declare: ({ method }) => async (...args) => {
 		requests.push({ method, args });
 		return data;
-	}, getSessionID: () => 'test' },
-	ui: { menu: { load: async () => ({}) } }, request: {}
+} },
+ui: { menu: { load: async () => ({}) } }
 };
-text('../../htdocs/luci-static/resources/view/system/carbon-update.js').then((src) => {
-	const v = new Function('view', 'rpc', 'ui', 'request', 'home', 'E', 'L', 'window', '_', src)(
-		stubs.view, stubs.rpc, stubs.ui, stubs.request, { inspect: () => ({}) }, E, L, window, (s) => s);
+text('../../htdocs/luci-static/resources/view/system/jdcloud-athena.js').then((src) => {
+	const v = new Function('view', 'rpc', 'ui', 'home', 'E', 'L', 'window', '_', src)(
+		stubs.view, stubs.rpc, stubs.ui, { inspect: () => ({}) }, E, L, window, (s) => s);
 	document.getElementById('view').appendChild(v.render(data));
 	document.body.dataset.ready = '1';
 });

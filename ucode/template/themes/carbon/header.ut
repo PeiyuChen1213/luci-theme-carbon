@@ -49,15 +49,8 @@
 	if (!match(carbon_version, /^[0-9A-Za-z._-]{1,40}$/))
 		carbon_version = 'dev';
 
-	/* Custom logo (System → Carbon Theme Settings); the mtime busts caches. */
-	let carbon_logo = `${media}/router-logo.png?v=${carbon_version}`, carbon_custom = false;
-	for (let ext in [ 'svg', 'png', 'webp', 'jpg', 'gif' ]) {
-		const st = stat(`/www${media}/custom/logo.${ext}`);
-		if (!carbon_custom && st?.type == 'file') {
-			carbon_logo = `${media}/custom/logo.${ext}?v=${st.mtime}`;
-			carbon_custom = true;
-		}
-	}
+	/* Fixed JDCloud Athena logo; version query refreshes it on theme upgrades. */
+	let carbon_logo = `${media}/router-logo.png?v=${carbon_version}`;
 
 	/* Theme string catalogue for the active LuCI language, if bundled. */
 	const carbon_lang = replace(lc(dispatcher.lang ?? 'en'), '_', '-');
@@ -80,11 +73,7 @@
 		<meta name="theme-color" content="#f2f2f7">
 		<title>{{ brand }}{{ page?.title ? ` · ${striptags(_(page.title))}` : '' }}</title>
 		<link rel="stylesheet" href="{{ media }}/carbon.css?v={{ carbon_version }}">
-		{% if (carbon_custom): %}
-		<link rel="icon" href="{{ carbon_logo }}">
-		{% else %}
 		<link rel="icon" href="{{ carbon_logo }}" type="image/png">
-		{% endif %}
 		<link rel="apple-touch-icon" href="{{ carbon_logo }}">
 		{% if (page?.css): %}
 		<link rel="stylesheet" href="{{ resource }}/{{ page.css }}">
@@ -107,7 +96,7 @@
 	{% if (is_login): %}
 		<div class="cb-login-wrap">
 			<div class="cb-login-brand">
-				<img class="cb-login-logo" src="{{ carbon_logo }}" alt=""{{ carbon_custom ? ' data-custom' : '' }}>
+				<img class="cb-login-logo" src="{{ carbon_logo }}" alt="">
 				<h1>{{ brand }}</h1>
 			</div>
 			<div id="maincontent" class="cb-login-card">
@@ -116,7 +105,7 @@
 			<aside class="cb-sidebar" id="cb-sidebar">
 				<button type="button" class="cb-collapse" id="cb-collapse" aria-label="Collapse sidebar"></button>
 				<a class="cb-brand" href="{{ dispatcher.build_url('admin', 'status', 'overview') }}">
-					<img class="cb-brand-logo" src="{{ carbon_logo }}" alt=""{{ carbon_custom ? ' data-custom' : '' }}>
+					<img class="cb-brand-logo" src="{{ carbon_logo }}" alt="">
 					<span class="cb-brand-text">
 						<strong>{{ brand }}</strong>
 						<small>{{ model ? model : '雅典娜 AX6600' }}</small>

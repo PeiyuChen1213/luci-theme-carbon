@@ -23,7 +23,7 @@ SOURCES = [
     'htdocs/luci-static/carbon/carbon.js',
     'htdocs/luci-static/carbon/topology.js',
     'htdocs/luci-static/resources/menu-carbon.js',
-    'htdocs/luci-static/resources/view/system/carbon-update.js',
+    'htdocs/luci-static/resources/view/system/jdcloud-athena.js',
 ]
 MENU_JSON = ['root/usr/share/luci/menu.d/luci-theme-carbon.json']
 # Same short names luci.mk uses for lmo files (LUCI_LC_ALIAS).

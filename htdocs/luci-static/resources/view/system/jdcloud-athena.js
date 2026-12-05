@@ -2,7 +2,6 @@
 'require view';
 'require rpc';
 'require ui';
-'require request';
 'require carbon.home as home';
 
 /*
@@ -12,15 +11,6 @@ const call = (method, params) => rpc.declare({ object: 'luci.carbon_settings', m
 const setDefaultHome = call('set_default_home', [ 'enabled' ]);
 const setDashboard = call('set_dashboard', [ 'action', 'hero', 'topology', 'sections', 'monitor', 'tiles', 'details' ]);
 const setSimpleMenu = call('set_simple_menu', [ 'action', 'common', 'system' ]);
-const setLogo = call('logo', [ 'action' ]);
-
-/* Must match the rpcd backend and its ACL (the only file cgi-upload may write). */
-const LOGO_UPLOAD = '/tmp/carbon-logo.upload';
-const LOGO_MAX = 262144;
-/* fixed path: this page also works while another theme is active */
-const LOGO_DEFAULT = '/luci-static/carbon/router-logo.png';
-const LOGO_TYPES = /^image\/(png|jpeg|gif|webp|svg\+xml)$/;
-const LOGO_NAMES = /\.(png|jpe?g|gif|webp|svg)$/i;
 
 /* Theme strings: Carbon's bundled catalogue when the theme is active, otherwise
    LuCI's (luci-i18n-carbon-* packages built from po/). */
@@ -32,12 +22,6 @@ const errors = {
 	invalid_home: N_('Invalid homepage setting.'),
 	invalid_dashboard: N_('Invalid dashboard layout.'),
 	invalid_simple_menu: N_('Invalid simple menu configuration.'),
-	/* logo */
-	logo_missing: N_('The uploaded file did not reach the router. Try again.'),
-	logo_size: N_('The logo must be at most 256 KB.'),
-	logo_type: N_('Unsupported file. Use a PNG, JPEG, WebP, GIF or SVG image.'),
-	logo_unsafe: N_('This SVG contains scripts, event handlers, links or embedded documents and was rejected. Save it as a plain SVG or PNG.'),
-	logo_denied: N_('Permission denied. Log out and back in once to refresh settings permissions, then retry.')
 };
 const message = code => errors[code] ? tr(errors[code]) : String(code || '');
 const writable = () => L.hasViewPermission();
@@ -81,71 +65,6 @@ function hint(text) {
 	return wrap;
 }
 const actions = (children) => E('div', { 'class': 'cb-settings-actions' }, children);
-
-/* ---- custom logo: preview, upload (cgi-upload → rpcd validation), restore default ---- */
-function logoSection(data) {
-	let logoUrl = data.logo || '';
-	const preview = E('img', { 'class': 'cb-logo-preview', 'alt': tr('Current logo') });
-	const state = note();
-	const input = E('input', {
-		'type': 'file', 'id': 'carbon-logo-file', 'hidden': true,
-		'accept': 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml,.svg',
-		'change': () => {
-			const file = input.files && input.files[0];
-			input.value = '';
-			if (!file) return;
-			if (!LOGO_TYPES.test(file.type) && !LOGO_NAMES.test(file.name)) { state.textContent = message('logo_type'); return; }
-			if (!file.size || file.size > LOGO_MAX) { state.textContent = message('logo_size'); return; }
-			return apply(() => upload(file), tr('Logo saved.'));
-		}
-	});
-	const uploadButton = E('button', { 'class': 'cbi-button cbi-button-action', 'click': () => input.click() }, tr('Upload logo…'));
-	const resetButton = E('button', { 'class': 'cbi-button cbi-button-reset', 'click': () => apply(() => setLogo('reset'), tr('The default logo is restored.')) }, tr('Restore default'));
-
-	const paint = () => {
-		const src = logoUrl || LOGO_DEFAULT;
-		preview.src = src;
-		uploadButton.disabled = !writable();
-		resetButton.disabled = !logoUrl || !writable();
-		/* the rest of the page follows without a reload */
-		document.querySelectorAll('.cb-brand-logo, .cb-hero-icon img').forEach((img) => {
-			img.src = src;
-			if (logoUrl) img.setAttribute('data-custom', ''); else img.removeAttribute('data-custom');
-		});
-		document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((link) => {
-			link.href = src;
-			if (logoUrl) link.removeAttribute('type');
-		});
-	};
-	async function upload(file) {
-		const form = new FormData();
-		form.append('sessionid', rpc.getSessionID());
-		form.append('filename', LOGO_UPLOAD);
-		form.append('filedata', file);
-		const res = await request.post(L.env.cgi_base + '/cgi-upload', form, { timeout: 0 });
-		if (res.status === 403) return { error: 'logo_denied' };
-		if (!res.ok) throw new Error(res.statusText || ('HTTP ' + res.status));
-		return setLogo('set');
-	}
-	async function apply(action, done) {
-		uploadButton.disabled = resetButton.disabled = true;
-		state.textContent = tr('Saving…');
-		try {
-			const result = await action();
-			if (result.error) state.textContent = message(result.error);
-			else { logoUrl = result.logo || ''; state.textContent = done; }
-		}
-		catch (e) { state.textContent = e.message; }
-		paint();
-	}
-	paint();
-
-	return row({
-		title: tr('Logo'), status: state,
-		tip: tr('Shown in the sidebar, on the login page, on the overview and as the browser icon. PNG, JPEG, WebP, GIF or SVG up to 256 KB; a square image of at least 128 × 128 pixels looks best. The logo is kept across firmware upgrades that keep settings.'),
-		control: E('div', { 'class': 'cb-logo-row' }, [preview, E('div', { 'class': 'cb-logo-actions' }, [uploadButton, resetButton, input])])
-	});
-}
 
 /* The stock overview already contains Carbon; offer an override only when
  * the firmware actually selects another page as its home. */
@@ -196,7 +115,7 @@ function dashboardSection(data) {
 				else { custom = false; state.textContent = tr('Default dashboard layout restored.'); }
 			}
 			catch (e) {
-				state.textContent = /denied|forbidden|403|-32002|ubus code 6/i.test(String(e && e.message || e)) ? message('logo_denied') : e.message;
+				state.textContent = e.message;
 			}
 			finally { resetButton.disabled = !custom || !writable(); }
 		}
@@ -239,7 +158,7 @@ function simpleMenuSection(data) {
 				}
 			}
 			catch (e) {
-				state.textContent = /denied|forbidden|403|-32002|ubus code 6/i.test(String(e && e.message || e)) ? message('logo_denied') : e.message;
+				state.textContent = e.message;
 			}
 			finally {
 				openButton.disabled = !canOpen || !writable();
@@ -248,7 +167,7 @@ function simpleMenuSection(data) {
 		}
 	}, tr('Restore default'));
 	const paintState = () => {
-		state.textContent = !canOpen ? tr('Switch to Carbon theme to customize the simple menu.') :
+		state.textContent = !canOpen ? tr('Switch to JDCloud Athena theme to customize the simple menu.') :
 			(custom ? tr('Using a custom simple menu.') : tr('Using the default simple menu.'));
 		openButton.disabled = !canOpen || !writable();
 		resetButton.disabled = !custom || !writable();
@@ -274,11 +193,10 @@ return view.extend({
 	},
 	render(data) {
 		const customHome = data.home_info?.hasOverview && data.home_info.path && data.home_info.path !== 'admin/status/overview';
-		return E('div', { 'class': 'cbi-map cb-settings' }, [
-			E('h2', {}, tr('JDCloud Athena Settings')),
-			group(tr('Appearance'), [...(customHome ? [homeSection(data)] : []), logoSection(data)]),
-			group(tr('Customize'), [dashboardSection(data), simpleMenuSection(data)])
-		]);
+		const groups = [];
+		if (customHome) groups.push(group(tr('Appearance'), [homeSection(data)]));
+		groups.push(group(tr('Customize'), [dashboardSection(data), simpleMenuSection(data)]));
+		return E('div', { 'class': 'cbi-map cb-settings' }, [E('h2', {}, tr('JDCloud Athena Settings')), ...groups]);
 	},
 	handleSave: null,
 	handleSaveApply: null,

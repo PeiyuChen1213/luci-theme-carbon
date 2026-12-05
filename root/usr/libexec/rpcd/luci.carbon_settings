@@ -1,17 +1,12 @@
 #!/bin/sh
-# JDCloud Athena theme settings: logo, homepage, dashboard and simple menu.
+# JDCloud Athena theme settings: homepage, dashboard and simple menu.
 . /usr/share/libubox/jshn.sh
 umask 077
-logo_dir=/www/luci-static/carbon/custom
-logo_upload=/tmp/carbon-logo.upload
-logo_max=262144
-logo_exts='svg png webp jpg gif'
 
 error_reply() { json_init; json_add_string error "$1"; json_dump; }
 
 settings_reply() {
 	json_init
-	json_add_string logo "$(logo_url)"
 	json_add_boolean default_home "$(default_home)"
 	json_add_boolean dashboard_custom "$(dashboard_custom)"
 	json_add_boolean simple_menu_custom "$(simple_menu_custom)"
@@ -258,67 +253,12 @@ set_simple_menu() {
 	json_dump
 }
 
-logo_url() {
-	for ext in $logo_exts; do
-		[ -f "$logo_dir/logo.$ext" ] && [ ! -L "$logo_dir/logo.$ext" ] || continue
-		stamp=$(date -r "$logo_dir/logo.$ext" +%s 2>/dev/null) || stamp=''
-		printf '/luci-static/carbon/custom/logo.%s%s' "$ext" "${stamp:+?v=$stamp}"
-		return 0
-	done
-}
-# Image type from the file's magic bytes (never from its name).
-# Plain head/printf comparisons: OpenWrt's default BusyBox has no od -t.
-logo_type() {
-	case "$(head -c 6 "$1")" in GIF87a|GIF89a) echo gif; return 0 ;; esac
-	if [ "$(head -c 4 "$1")" = RIFF ] && [ "$(head -c 12 "$1" | tail -c 4)" = WEBP ]; then echo webp; return 0; fi
-	if [ "$(head -c 8 "$1")" = "$(printf '\211PNG\r\n\032\n')" ]; then echo png; return 0; fi
-	if [ "$(head -c 3 "$1")" = "$(printf '\377\330\377')" ]; then echo jpg; return 0; fi
-	head -c 4096 "$1" | tr 'A-Z' 'a-z' | grep -q '<svg' && echo svg
-}
-# The logo is shown through <img>, where SVG scripts never run, but the file is
-# also reachable by URL on the LuCI origin. Reject anything that could run there.
-svg_safe() {
-	flat=$(tr 'A-Z\n\r\t' 'a-z   ' < "$1")
-	printf '%s' "$flat" | grep -Eq '<script|<foreignobject|<iframe|<embed|<object|<!entity|<a[ />]|<(set|animate)[ />]|<handler|javascript:|vbscript:|&#|[^a-z0-9_:.-]on[a-z]+ *=' && return 1
-	# Embedded data: URIs only as raster images.
-	printf '%s' "$flat" | grep -Eo 'data: *[a-z0-9/+.-]*' | grep -Evq '^data: *image/(png|jpeg|jpg|gif|webp)$' && return 1
-	return 0
-}
-logo_reply() { json_init; json_add_string logo "$(logo_url)"; json_dump; }
-logo_fail() { rm -f "$logo_upload" "$logo_dir/.logo.new"; error_reply "$1"; }
-set_logo() {
-	[ -f "$logo_upload" ] && [ ! -L "$logo_upload" ] || { logo_fail logo_missing; return; }
-	size=$(wc -c < "$logo_upload")
-	[ "$size" -gt 0 ] && [ "$size" -le "$logo_max" ] || { logo_fail logo_size; return; }
-	ext=$(logo_type "$logo_upload")
-	[ -n "$ext" ] || { logo_fail logo_type; return; }
-	[ "$ext" != svg ] || svg_safe "$logo_upload" || { logo_fail logo_unsafe; return; }
-	[ ! -L "$logo_dir" ] && mkdir -p "$logo_dir" && chmod 755 "$logo_dir" &&
-	cp "$logo_upload" "$logo_dir/.logo.new" && chmod 644 "$logo_dir/.logo.new" || { logo_fail state; return; }
-	rm -f "$logo_upload"
-	for old in $logo_exts; do [ "$old" = "$ext" ] || rm -f "$logo_dir/logo.$old"; done
-	mv -f "$logo_dir/.logo.new" "$logo_dir/logo.$ext" || { logo_fail state; return; }
-	logo_reply
-}
-reset_logo() {
-	rm -f "$logo_upload"
-	for ext in $logo_exts; do rm -f "$logo_dir/logo.$ext"; done
-	rm -f "$logo_dir/.logo.new"
-	[ ! -d "$logo_dir" ] || rmdir "$logo_dir" 2>/dev/null || :
-	logo_reply
-}
-logo() {
-	json_load "$input" 2>/dev/null && json_get_var action action || { error_reply invalid; return; }
-	case "$action" in set) set_logo ;; reset) reset_logo ;; *) error_reply invalid ;; esac
-}
-
 case "$1" in
-	list) printf '%s\n' '{"settings":{},"logo":{"action":""},"set_default_home":{"enabled":""},"set_dashboard":{"action":"","hero":"","topology":"","sections":"","monitor":"","tiles":"","details":""},"set_simple_menu":{"action":"","common":"","system":""}}' ;;
+	list) printf '%s\n' '{"settings":{},"set_default_home":{"enabled":""},"set_dashboard":{"action":"","hero":"","topology":"","sections":"","monitor":"","tiles":"","details":""},"set_simple_menu":{"action":"","common":"","system":""}}' ;;
 	call)
 		input=$(cat)
 		case "$2" in
 			settings) settings_reply ;;
-			logo) logo ;;
 			set_default_home) set_default_home ;;
 			set_dashboard) set_dashboard ;;
 			set_simple_menu) set_simple_menu ;;

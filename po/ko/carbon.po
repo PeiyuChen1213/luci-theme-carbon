@@ -78,7 +78,7 @@ msgstr "2분 전"
 msgid "<1 min"
 msgstr "1분 미만"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "About this setting"
 msgstr "이 설정 정보"
 
@@ -107,7 +107,7 @@ msgid "All settings"
 msgstr "모든 설정"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Appearance"
 msgstr "모양"
 
@@ -143,11 +143,11 @@ msgstr "취소"
 msgid "CGNAT"
 msgstr "CGNAT"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Choose which pages appear in the Simple sidebar and arrange their order. Saved on this router across devices and firmware upgrades."
 msgstr "간편 사이드바에 표시할 페이지를 선택하고 순서를 정리합니다. 이 라우터에 저장되어 여러 기기와 펌웨어 업그레이드 후에도 유지됩니다."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Choose which panels appear on Overview and arrange them in sections. Saved on this router across devices and firmware upgrades."
 msgstr "개요에 표시할 패널과 섹션 구성을 선택합니다. 이 라우터에 저장되어 여러 기기와 펌웨어 업그레이드 후에도 유지됩니다."
 
@@ -203,12 +203,8 @@ msgstr "핵심 모니터링"
 msgid "CPU"
 msgstr "CPU"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Current logo"
-msgstr "현재 로고"
-
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize"
 msgstr "사용자 지정"
 
@@ -220,12 +216,12 @@ msgstr "대시보드 사용자 지정"
 msgid "Customize menu"
 msgstr "메뉴 사용자 지정"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize on Overview"
 msgstr "개요에서 사용자 지정"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Customize simple menu"
 msgstr "간편 메뉴 사용자 지정"
 
@@ -233,7 +229,7 @@ msgstr "간편 메뉴 사용자 지정"
 msgid "Dark"
 msgstr "다크"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Dashboard layout"
 msgstr "대시보드 레이아웃"
 
@@ -241,7 +237,7 @@ msgstr "대시보드 레이아웃"
 msgid "Default"
 msgstr "기본값"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Default dashboard layout restored."
 msgstr "기본 대시보드 레이아웃이 복원되었습니다."
 
@@ -249,7 +245,7 @@ msgstr "기본 대시보드 레이아웃이 복원되었습니다."
 msgid "Default route"
 msgstr "기본 경로"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Default simple menu restored."
 msgstr "기본 간편 메뉴가 복원되었습니다."
 
@@ -358,24 +354,24 @@ msgid "Internet & Network"
 msgstr "인터넷 및 네트워크"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid dashboard layout."
 msgstr "유효하지 않은 대시보드 레이아웃입니다."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid homepage setting."
 msgstr "홈페이지 설정이 올바르지 않습니다."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Invalid simple menu configuration."
 msgstr "유효하지 않은 간편 메뉴 설정입니다."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 #: root/usr/share/luci/menu.d/luci-theme-carbon.json
 msgid "JDCloud Athena Settings"
-msgstr "JDCloud Athena Settings"
+msgstr "JDCloud Athena 설정"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Keep at least one menu item."
@@ -416,14 +412,6 @@ msgstr "평균 부하"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Log out"
 msgstr "로그아웃"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Logo"
-msgstr "로고"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Logo saved."
-msgstr "로고를 저장했습니다."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Manage"
@@ -527,7 +515,7 @@ msgstr "최대 %s"
 msgid "Off"
 msgstr "꺼짐"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Off keeps the firmware homepage. On opens the overview with Carbon. The logo always opens the Carbon overview."
 msgstr "끄면 펌웨어 홈페이지를 유지합니다. 켜면 Carbon 패널이 있는 개요를 엽니다. 로고는 항상 Carbon 개요를 엽니다."
 
@@ -557,10 +545,6 @@ msgstr "개요"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Password"
 msgstr "비밀번호"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Permission denied. Log out and back in once to refresh settings permissions, then retry."
-msgstr "권한이 없습니다. Carbon을 업데이트한 뒤 한 번 로그아웃했다가 다시 로그인하고 다시 시도하세요."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Permission denied. Log out and log in again once after updating Carbon, then retry."
@@ -612,7 +596,7 @@ msgid "Resources"
 msgstr "리소스"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Restore default"
 msgstr "기본값 복원"
 
@@ -624,12 +608,12 @@ msgstr "라우터 개요"
 msgid "Save"
 msgstr "저장"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Saved."
 msgstr "저장했습니다."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Saving…"
 msgstr "저장 중…"
 
@@ -653,15 +637,11 @@ msgstr "자세한 상태 보기"
 msgid "Show less"
 msgstr "간단히 보기"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Shown in the sidebar, on the login page, on the overview and as the browser icon. PNG, JPEG, WebP, GIF or SVG up to 256 KB; a square image of at least 128 × 128 pixels looks best. The logo is kept across firmware upgrades that keep settings."
-msgstr "사이드바, 로그인 페이지, 개요, 브라우저 아이콘에 표시됩니다. 최대 256KB의 PNG, JPEG, WebP, GIF 또는 SVG를 지원하며, 128 × 128픽셀 이상의 정사각형 이미지가 가장 잘 어울립니다. 로고는 테마 업데이트와 설정을 유지하는 펌웨어 업그레이드 후에도 유지됩니다."
-
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Simple"
 msgstr "간편"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Simple menu"
 msgstr "간편 메뉴"
 
@@ -698,9 +678,9 @@ msgstr "고정 주소"
 msgid "Storage"
 msgstr "저장소"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Switch to Carbon theme to customize the simple menu."
-msgstr "간편 메뉴를 사용자 지정하려면 Carbon 테마로 전환하세요."
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
+msgid "Switch to JDCloud Athena theme to customize the simple menu."
+msgstr "간편 메뉴를 사용자 지정하려면 JDCloud Athena 테마로 전환하세요."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "System"
@@ -713,22 +693,6 @@ msgstr "태블릿"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Temperature"
 msgstr "온도"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The default logo is restored."
-msgstr "기본 로고로 복원했습니다."
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The logo must be at most 256 KB."
-msgstr "로고는 256KB 이하여야 합니다."
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "The uploaded file did not reach the router. Try again."
-msgstr "업로드한 파일이 라우터에 도착하지 않았습니다. 다시 시도하세요."
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "This SVG contains scripts, event handlers, links or embedded documents and was rejected. Save it as a plain SVG or PNG."
-msgstr "이 SVG에는 스크립트, 이벤트 핸들러, 링크 또는 포함된 문서가 있어 거부되었습니다. 일반 SVG 또는 PNG로 저장하세요."
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Traffic interface"
@@ -751,18 +715,10 @@ msgstr "알 수 없는 기기"
 msgid "Unmanaged"
 msgstr "관리 안 함"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Unsupported file. Use a PNG, JPEG, WebP, GIF or SVG image."
-msgstr "지원하지 않는 파일입니다. PNG, JPEG, WebP, GIF 또는 SVG 이미지를 사용하세요."
-
 #: htdocs/luci-static/carbon/carbon.js
 #: htdocs/luci-static/carbon/topology.js
 msgid "Upload"
 msgstr "업로드"
-
-#: htdocs/luci-static/resources/view/system/carbon-update.js
-msgid "Upload logo…"
-msgstr "로고 업로드…"
 
 #: htdocs/luci-static/carbon/topology.js
 msgid "Upstream gateway"
@@ -773,7 +729,7 @@ msgstr "상위 게이트웨이"
 msgid "Uptime"
 msgstr "가동 시간"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Use Carbon as the homepage"
 msgstr "Carbon을 홈페이지로 사용"
 
@@ -781,19 +737,19 @@ msgstr "Carbon을 홈페이지로 사용"
 msgid "Used"
 msgstr "사용 중"
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using a custom dashboard layout."
 msgstr "사용자 지정 대시보드 레이아웃을 사용 중입니다."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using a custom simple menu."
 msgstr "사용자 지정 간편 메뉴를 사용 중입니다."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using the default dashboard layout."
 msgstr "기본 대시보드 레이아웃을 사용 중입니다."
 
-#: htdocs/luci-static/resources/view/system/carbon-update.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
 msgid "Using the default simple menu."
 msgstr "기본 간편 메뉴를 사용 중입니다."
 

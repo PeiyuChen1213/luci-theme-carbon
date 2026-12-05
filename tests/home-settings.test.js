@@ -44,7 +44,7 @@ function settings({ tree = menu({ dashboard: custom }), enabled = false, writabl
 		const node = { tag, attrs, children, textContent: '', disabled: false, checked: false };
 		nodes.push(node); return node;
 	};
-	const source = fs.readFileSync('htdocs/luci-static/resources/view/system/carbon-update.js', 'utf8');
+	const source = fs.readFileSync('htdocs/luci-static/resources/view/system/jdcloud-athena.js', 'utf8');
 	const subject = new Function('view', 'rpc', 'ui', 'request', 'home', 'E', 'L', 'window', '_', source)(
 		{ extend: value => value }, { declare: spec => async (...args) => {
 			if (spec.method === 'settings') return { default_home: enabled, logo: '' };

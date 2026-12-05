@@ -216,3 +216,30 @@ div.cbi-value var.cbi-tooltip-container,
 div.cbi-value var.cbi-tooltip-container .cbi-tooltip,
 .td.cbi-value-field var.cbi-tooltip-container .cbi-tooltip { white-space: normal; }
 
+
+/* Keep the native interface port diagram complete on narrow screens. */
+@media (max-width: 600px) {
+	#cbi-network-interface .ifacebox {
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		white-space: normal;
+	}
+	#cbi-network-interface .ifacebox-body {
+		min-width: 0;
+		white-space: normal;
+	}
+	#cbi-network-interface .ifacebox-body > span:nth-child(2) {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		max-width: 100%;
+		white-space: normal;
+		vertical-align: middle;
+	}
+	#cbi-network-interface .ifacebox-body > span:nth-child(2) .cbi-tooltip-container {
+		flex: none;
+	}
+}

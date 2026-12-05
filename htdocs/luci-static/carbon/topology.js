@@ -1203,36 +1203,6 @@
 	const countText = (n) => (n === 1 ? t('%d device', 1) : t('%d devices', n));
 	const fmtRate = (bps) => (bps == null ? '—' : C.fmt.bytesStr(bps, true));
 	const isReducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-	const SAFE_DATA_IMAGE_RE = /^data:image\/(png|jpe?g|gif|webp|avif|svg\+xml)[;,]/i;
-	const UNSAFE_LOGO_SCHEME_RE = /^(?:javascript|vbscript):/i;
-	const DATA_SCHEME_RE = /^data:/i;
-
-	function resolveCustomLogoSrc() {
-		const el = document.querySelector('.cb-brand-logo[data-custom]');
-		if (!el) return null;
-		const raw = el.getAttribute('src');
-		const src = typeof raw === 'string' ? raw.trim() : '';
-		if (!src) return null;
-		const compact = src.replace(/[\u0000-\u0020]+/g, '');
-		if (UNSAFE_LOGO_SCHEME_RE.test(compact)) return null;
-		if (DATA_SCHEME_RE.test(compact) && !SAFE_DATA_IMAGE_RE.test(compact)) return null;
-		return src;
-	}
-
-	function syncRouterLogo(n) {
-		const src = resolveCustomLogoSrc();
-		if (n.routerLogoSrc === src) return;
-		n.routerLogoSrc = src;
-		n.routerIco.classList.toggle('custom', !!src);
-		if (src) {
-			n.routerIco.innerHTML = '';
-			n.routerIco.appendChild(C.h('img', { src, alt: '' }));
-		}
-		else {
-			n.routerIco.innerHTML = C.logo();
-		}
-	}
-
 	function structKey(m) {
 		if (!m) return 'empty';
 		const w = obj(m.wired);
@@ -1441,9 +1411,7 @@
 		const colLink = h('div', { class: 'cb-topo-col cb-topo-col-link' }, [n.link]);
 
 		// 3. Center hub: this router
-		n.routerIco = h('span', { class: 'cb-topo-logo' });
-		n.routerLogoSrc = undefined;
-		syncRouterLogo(n);
+		n.routerIco = h('span', { class: 'cb-topo-logo', html: C.logo() });
 		n.rtTitle = h('span', { class: 'cb-topo-title' });
 		n.rtModel = h('span', { class: 'cb-topo-sub' });
 		n.rtIp = h('span', { class: 'cb-topo-sub cb-mono' });
@@ -1658,7 +1626,6 @@
 		});
 
 		// Router hub
-		syncRouterLogo(n);
 		n.rtTitle.textContent = m.router.hostname;
 		n.rtModel.textContent = m.router.model || '';
 		n.rtModel.classList.toggle('hidden', !m.router.model);
