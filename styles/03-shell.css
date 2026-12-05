@@ -18,9 +18,9 @@
 	--cb-gutter: 12px;
 
 
-	--cb-amb-1: rgba(79, 91, 234, .16);
-	--cb-amb-2: rgba(139, 92, 246, .13);
-	--cb-amb-3: rgba(45, 212, 191, .13);
+	--cb-amb-1: rgba(22, 119, 232, .16);
+	--cb-amb-2: rgba(52, 152, 219, .12);
+	--cb-amb-3: rgba(34, 211, 238, .10);
 
 	--cb-glass: rgba(255, 255, 255, .56);
 	--cb-glass-solid: #f6f7fb;
@@ -31,15 +31,15 @@
 	--cb-chip-edge: rgba(15, 23, 42, .07);
 	--cb-nav-fg: #27304a;
 	--cb-nav-fg-2: rgba(39, 48, 74, .62);
-	--cb-nav-hover: rgba(79, 91, 234, .06);
+	--cb-nav-hover: rgba(22, 119, 232, .06);
 	--cb-nav-active-fg: var(--cb-accent-strong);
 	--cb-seg-track: rgba(15, 23, 42, .06);
 	--cb-seg-thumb: #ffffff;
 }
 :root[data-darkmode="true"] {
-	--cb-amb-1: rgba(37, 99, 235, .26);
-	--cb-amb-2: rgba(124, 58, 237, .22);
-	--cb-amb-3: rgba(20, 184, 166, .12);
+	--cb-amb-1: rgba(22, 119, 232, .28);
+	--cb-amb-2: rgba(3, 105, 161, .22);
+	--cb-amb-3: rgba(34, 211, 238, .12);
 
 	--cb-glass: rgba(26, 28, 36, .58);
 	--cb-glass-solid: #16171d;
@@ -117,11 +117,12 @@
 	text-decoration: none;
 }
 .cb-brand-logo {
-	width: 38px;
-	height: 38px;
+	width: 118px;
+	height: 32px;
 	flex: none;
-	border-radius: 25%;
-	box-shadow: 0 6px 16px -6px rgba(79, 91, 234, .6);
+	object-fit: contain;
+	border-radius: 0;
+	box-shadow: none;
 }
 /* uploaded logo: any aspect ratio, no brand-coloured glow */
 .cb-brand-logo[data-custom] { object-fit: contain; border-radius: 10px; box-shadow: none; }

@@ -156,6 +156,13 @@
 	overflow: hidden;
 	line-height: 1.4;
 }
+.ifacebox[style*="width:100px"] {
+	box-sizing: border-box;
+	width: 100% !important;
+	min-width: 0;
+	max-width: 100%;
+	margin: 0 !important;
+}
 .ifacebox .ifacebox-head {
 	padding: 6px 10px;
 	background: var(--cb-fill-2);
@@ -163,6 +170,7 @@
 	font-size: 12.5px;
 }
 .ifacebox .ifacebox-head[style] { color: #1d1d1f; }
+:root[data-darkmode="true"] .ifacebox .ifacebox-head[style] { color: var(--cb-text) !important; }
 .ifacebox .ifacebox-head.active { background: var(--cb-accent); color: #fff; }
 .ifacebox .ifacebox-body { padding: 8px 10px; font-size: 12.5px; }
 :root[data-darkmode="true"] .zonebadge[style],

@@ -49,7 +49,7 @@
 		carbon_version = 'dev';
 
 	/* Custom logo (System → Carbon Theme Settings); the mtime busts caches. */
-	let carbon_logo = `${media}/logo.svg`, carbon_custom = false;
+	let carbon_logo = `${media}/logo.svg?v=${carbon_version}`, carbon_custom = false;
 	for (let ext in [ 'svg', 'png', 'webp', 'jpg', 'gif' ]) {
 		const st = stat(`/www${media}/custom/logo.${ext}`);
 		if (!carbon_custom && st?.type == 'file') {

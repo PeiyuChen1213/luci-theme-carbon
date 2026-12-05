@@ -17,10 +17,11 @@ body.cb-login {
 .cb-login-wrap { width: 100%; max-width: 380px; }
 .cb-login-brand { text-align: center; margin-bottom: 22px; }
 .cb-login-logo {
-	width: 72px;
-	height: 72px;
-	border-radius: 25%;
-	box-shadow: 0 12px 30px -8px rgba(79, 91, 234, .55);
+	width: min(220px, 80vw);
+	height: 48px;
+	object-fit: contain;
+	border-radius: 0;
+	box-shadow: none;
 }
 .cb-login-logo[data-custom] { object-fit: contain; box-shadow: none; }
 .cb-login-brand h1 { margin: 16px 0 0; font-size: 24px; font-weight: 700; }
