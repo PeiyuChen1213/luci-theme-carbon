@@ -10,8 +10,9 @@
 	import { getuid, getspnam } from 'luci.core';
 	import { access, readfile, stat } from 'fs';
 
+	const brand = '京东云雅典娜';
 	const boardinfo = ubus.call('system', 'board') ?? {};
-	const hostname = striptags(boardinfo.hostname ?? 'OpenWrt');
+	const hostname = striptags(boardinfo.hostname ?? brand);
 	const model = striptags(boardinfo.model ?? '');
 	const page = dispatched ?? node;
 
@@ -77,7 +78,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<meta name="darkreader-lock">
 		<meta name="theme-color" content="#f2f2f7">
-		<title>{{ hostname }}{{ page?.title ? ` · ${striptags(_(page.title))}` : '' }}</title>
+		<title>{{ brand }}{{ page?.title ? ` · ${striptags(_(page.title))}` : '' }}</title>
 		<link rel="stylesheet" href="{{ media }}/carbon.css?v={{ carbon_version }}">
 		{% if (carbon_custom): %}
 		<link rel="icon" href="{{ carbon_logo }}">
@@ -107,7 +108,7 @@
 		<div class="cb-login-wrap">
 			<div class="cb-login-brand">
 				<img class="cb-login-logo" src="{{ carbon_logo }}" alt=""{{ carbon_custom ? ' data-custom' : '' }}>
-				<h1>{{ hostname }}</h1>
+				<h1>{{ brand }}</h1>
 			</div>
 			<div id="maincontent" class="cb-login-card">
 	{% elif (!blank_page): %}
@@ -117,8 +118,8 @@
 				<a class="cb-brand" href="{{ dispatcher.build_url('admin', 'status', 'overview') }}">
 					<img class="cb-brand-logo" src="{{ carbon_logo }}" alt=""{{ carbon_custom ? ' data-custom' : '' }}>
 					<span class="cb-brand-text">
-						<strong>京东云无线宝</strong>
-						<small>{{ hostname }}{% if (model): %} · {{ model }}{% endif %}</small>
+						<strong>{{ brand }}</strong>
+						<small>{{ model ? model : '雅典娜 AX6600' }}</small>
 					</span>
 				</a>
 				<div class="cb-mode" id="cb-mode"></div>

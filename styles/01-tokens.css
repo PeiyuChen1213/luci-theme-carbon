@@ -10,7 +10,7 @@
 	--cb-red: #e5484d;
 	--cb-purple: #4f95e8;
 	--cb-teal: #0d9f9b;
-	--cb-indigo: #1677e8;
+	--cb-indigo: #4762fe;
 	--cb-pink: #e2367f;
 	--cb-yellow: #eab308;
 	--cb-gray: #8b91a1;
@@ -22,10 +22,10 @@
 	--cb-danger-strong: #cf363c;
 
 	/* Carbon indigo — the one accent used for actions, focus and selection */
-	--cb-accent: #1677e8;
-	--cb-accent-strong: #0959b8;
-	--cb-accent-t: rgba(22, 119, 232, .11);
-	--cb-focus: rgba(22, 119, 232, .26);
+	--cb-accent: #4762fe;
+	--cb-accent-strong: #3548dc;
+	--cb-accent-t: rgba(71, 98, 254, .11);
+	--cb-focus: rgba(71, 98, 254, .26);
 	--cb-on-accent: #ffffff;
 
 	/* surfaces */
@@ -76,7 +76,7 @@
 	--cb-red: #f87171;
 	--cb-purple: #79b8ff;
 	--cb-teal: #2dd4bf;
-	--cb-indigo: #60a5fa;
+	--cb-indigo: #91a4ff;
 	--cb-pink: #f472b6;
 	--cb-yellow: #facc15;
 	--cb-gray: #9aa1b2;
@@ -87,10 +87,10 @@
 	--cb-danger: #dc2626;
 	--cb-danger-strong: #ef4444;
 
-	--cb-accent: #60a5fa;
-	--cb-accent-strong: #9acaff;
-	--cb-accent-t: rgba(96, 165, 250, .17);
-	--cb-focus: rgba(96, 165, 250, .32);
+	--cb-accent: #91a4ff;
+	--cb-accent-strong: #b1bdff;
+	--cb-accent-t: rgba(145, 164, 255, .17);
+	--cb-focus: rgba(145, 164, 255, .32);
 	--cb-on-accent: #0e1024;
 
 	--cb-bg: #0c0d12;

@@ -204,7 +204,8 @@
 		'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
 		(ICONS[name] || ICONS.square) + '</svg>';
 
-	const LOGO = '<img class="cb-jd-logo" src="/luci-static/carbon/router-logo.png?v=1.2.2-r6" alt="京东云无线宝">';
+	const BRAND = '京东云雅典娜';
+	const LOGO = '<img class="cb-jd-logo" src="/luci-static/carbon/router-logo.png?v=1.2.2-r7" alt="京东云雅典娜">';
 	let logoSeq = 0;
 	const logo = C.logo = () => LOGO.replace(/\bcb-logo-/g, 'cb-h' + (++logoSeq) + '-');
 
@@ -3740,8 +3741,8 @@
 			/* ---------------- painters (pure render from cached st into active view) ---------------- */
 			function paintBoard() {
 				if (!view.hero || !st.board) return;
-				view.hero.host.textContent = st.board.hostname || 'OpenWrt';
-				view.hero.sub.textContent = [st.board.model, st.board.release && st.board.release.description].filter(Boolean).join(' · ');
+				view.hero.host.textContent = BRAND;
+				view.hero.sub.textContent = [st.board.model, st.board.kernel && 'Linux ' + st.board.kernel].filter(Boolean).join(' · ');
 			}
 
 			function paintTopology() {
