@@ -204,7 +204,7 @@
 		'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
 		(ICONS[name] || ICONS.square) + '</svg>';
 
-	const LOGO = '<img class="cb-jd-logo" src="/luci-static/carbon/router-logo.png?v=1.2.2-r5" alt="京东云无线宝">';
+	const LOGO = '<img class="cb-jd-logo" src="/luci-static/carbon/router-logo.png?v=1.2.2-r6" alt="京东云无线宝">';
 	let logoSeq = 0;
 	const logo = C.logo = () => LOGO.replace(/\bcb-logo-/g, 'cb-h' + (++logoSeq) + '-');
 
