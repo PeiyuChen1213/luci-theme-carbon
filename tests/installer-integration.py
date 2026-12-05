@@ -12,13 +12,13 @@ import tarfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURES = ROOT / '.cache' / 'update-tests'
+FIXTURES = ROOT / '.cache' / 'installer-fixtures'
 OUT = ROOT / '.cache' / 'installer-tests'
 ALPINE = 'alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2'
 APK_IMAGE = 'openwrt/rootfs:x86_64-25.12.6@sha256:14401c04218c2e0da0448f099710ada2460636a92395f353351cc616cf3f67af'
 OPKG_IMAGE = 'openwrt/rootfs:x86_64-24.10.8@sha256:9972a4b4747cd136abd597475d7b88c51a49fd849d0d53f069a2f4bf446061b9'
 OPKG_23_IMAGE = 'openwrt/rootfs:x86_64-23.05.6@sha256:f53afb386d05651ada9a4a964e0779930f30962a2abc2fadf1b03bfcbcbabb14'
-DEPS = "CARBON_DEPS='curl ca-bundle flock'"   # luci-base is not needed by the fixtures
+DEPS = "CARBON_DEPS='luci-base'"
 PREPARE = ('mkdir -p /usr/share/ucode/luci/template /var/lock && touch /usr/share/ucode/luci/template/header.ut /etc/config/luci && '
            'uci set luci.main=core && uci set luci.themes=internal && uci commit luci')
 
@@ -48,7 +48,7 @@ def archive(files):
     return out.getvalue()
 
 
-def fixture_ipk(path, version='1.1.0-r1', deps='curl, ca-bundle, flock'):
+def fixture_ipk(path, version='1.1.0-r1', deps='luci-base'):
     lines = [f'Package: luci-theme-carbon', f'Version: {version}']
     if deps:
         lines.append(f'Depends: {deps}')
@@ -84,7 +84,7 @@ class InstallerTests(unittest.TestCase):
         FIXTURES.mkdir(parents=True, exist_ok=True)
         docker('run', '--rm', '--mount', f'type=bind,source={ROOT},target=/source,readonly',
                '--mount', f'type=bind,source={FIXTURES},target=/fixtures', ALPINE,
-               'sh', '-c', 'apk add --no-cache openssl >/dev/null && sh /source/tests/make-update-fixtures.sh')
+               'sh', '-c', 'apk add --no-cache openssl >/dev/null && sh /source/tests/make-installer-fixtures.sh')
         shutil.rmtree(OUT, ignore_errors=True)
         OUT.mkdir(parents=True)
         fixture_ipk(OUT / 'fixture.ipk')
@@ -109,7 +109,7 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(r.sh('test -e /etc/apk/keys/carbon-apk.pem', check=False)[0], 1, 'system trust unchanged')
         self.assertEqual(r.sh('uci get luci.main.mediaurlbase')[1].strip(), '/luci-static/carbon')
         # signature checks stay enabled for everything else
-        self.assertEqual(r.sh('apk verify /source/.cache/update-tests/luci-theme-carbon-1.1.0-r1.apk', check=False)[0] != 0, True)
+        self.assertEqual(r.sh('apk verify /source/.cache/installer-fixtures/luci-theme-carbon-1.1.0-r1.apk', check=False)[0] != 0, True)
 
         code, out = r.sh(f'{DEPS} sh {self.good} --trust-key', check=False)
         self.assertEqual(code, 0, out)

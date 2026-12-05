@@ -1,0 +1,143 @@
+/* ==========================================================================
+   17. Carbon theme settings page
+   ========================================================================== */
+
+.cb-settings [hidden] { display: none !important; }
+.cb-settings { max-width: 920px; }
+
+/* Groups: a small heading over one card of rows (system preferences style) */
+.cb-settings .cb-set-group { margin: 22px 0 0; }
+.cb-settings .cb-set-heading {
+	margin: 0 0 8px;
+	padding: 0 4px;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--cb-text-2);
+	text-transform: uppercase;
+	letter-spacing: .09em;
+}
+.cb-settings .cb-set-card {
+	padding: 0 20px;
+	background: var(--cb-card);
+	border-radius: var(--cb-radius);
+	box-shadow: var(--cb-shadow);
+}
+
+/* A row: title + one status line on the left, controls on the right */
+.cb-settings .cb-set-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 24px;
+	margin: 0;
+	padding: 16px 0;
+	border-top: 1px solid var(--cb-sep);
+}
+.cb-settings .cb-set-card > :first-child { border-top: 0; }
+.cb-settings .cb-set-label { flex: 1 1 14rem; min-width: 0; }
+.cb-settings .cb-set-label > h3 {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--cb-text);
+}
+.cb-settings .cb-set-label > h3 label { cursor: pointer; }
+.cb-settings .cb-set-sub { margin: 3px 0 0; }
+.cb-settings .cb-set-sub:empty { display: none; }
+.cb-settings .cb-set-control { flex: 0 1 auto; display: flex; justify-content: flex-end; min-width: 0; max-width: 100%; }
+/* rows with a text field or picker give the control more room */
+.cb-settings .cb-set-wide .cb-set-control { flex: 0 1 26rem; }
+.cb-settings .cb-set-wide .cb-settings-field { flex: 1 1 auto; justify-content: flex-end; }
+.cb-settings .cb-settings-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+/* Status messages below each setting row */
+.cb-settings .cb-settings-note { color: var(--cb-text-2); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+	.cb-settings .cb-set-card { padding: 0 16px; }
+	.cb-settings .cb-set-control { flex: 1 1 100%; justify-content: flex-start; }
+	.cb-settings .cb-settings-actions { justify-content: flex-start; }
+}
+
+/* Logo */
+.cb-logo-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.cb-logo-preview {
+	width: 44px;
+	height: 44px;
+	flex: none;
+	object-fit: contain;
+	padding: 4px;
+	border-radius: 12px;
+	background: var(--cb-fill);
+	border: 1px solid var(--cb-border);
+}
+.cb-logo-actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; min-width: 0; }
+
+/* "?" toggletip next to a heading: hover / keyboard focus shows, click pins */
+.cb-hint { position: relative; display: inline-flex; }
+.cb-hint-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--cb-fill);
+	color: var(--cb-text-2);
+	font: inherit;
+	font-size: 11.5px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: help;
+	transition: background-color .15s var(--cb-ease), color .15s var(--cb-ease);
+}
+.cb-hint-btn:hover,
+.cb-hint.open .cb-hint-btn { background: var(--cb-accent-t); color: var(--cb-accent); }
+.cb-hint-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--cb-focus); }
+.cb-hint-bubble {
+	position: absolute;
+	z-index: 50;
+	top: calc(100% + 8px);
+	left: -12px;
+	width: max-content;
+	max-width: min(24rem, calc(100vw - 48px));
+	padding: 10px 12px;
+	border-radius: var(--cb-radius-md);
+	border: 1px solid var(--cb-border);
+	background: var(--cb-card-solid);
+	box-shadow: var(--cb-shadow-pop);
+	color: var(--cb-text);
+	/* the heading is a small uppercase label: reset its text styles */
+	font-size: 12.5px;
+	font-weight: 400;
+	line-height: 1.6;
+	letter-spacing: normal;
+	text-transform: none;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-4px);
+	pointer-events: none;
+	transition: opacity .14s var(--cb-ease), transform .14s var(--cb-ease), visibility .14s;
+}
+/* bridge the gap so the pointer can move from the icon into the bubble */
+.cb-hint-bubble::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.cb-hint:hover .cb-hint-bubble,
+.cb-hint:has(.cb-hint-btn:focus-visible) .cb-hint-bubble,
+.cb-hint.open .cb-hint-bubble { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+/* narrow screens: anchor the bubble to the heading (position: relative above) */
+@media (max-width: 600px) {
+	.cb-settings h3 .cb-hint { position: static; }
+	.cb-settings h3 .cb-hint-bubble { left: 0; right: 0; width: auto; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cb-hint-bubble { transition: none; } }

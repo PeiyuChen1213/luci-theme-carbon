@@ -903,7 +903,7 @@ test('simpleMenu validates paths, resolves defaults and opkg/package-manager ali
 		'admin/status/overview': { path: 'admin/status/overview', title: 'Overview' },
 		'admin/network/network': { path: 'admin/network/network', title: 'Interfaces' },
 		'admin/system/opkg': { path: 'admin/system/opkg', title: 'Software' },
-		'admin/system/carbon-update': { path: 'admin/system/carbon-update', title: 'Carbon Theme Settings' },
+		'admin/system/carbon-update': { path: 'admin/system/carbon-update', title: 'JDCloud Athena Settings' },
 		'admin/system/admin': { path: 'admin/system/admin', title: 'Administration' },
 		'admin/system/flash': { path: 'admin/system/flash', title: 'Backup / Flash Firmware' },
 		'admin/system/reboot': { path: 'admin/system/reboot', title: 'Reboot' }

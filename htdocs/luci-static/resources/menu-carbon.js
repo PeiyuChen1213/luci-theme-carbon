@@ -31,12 +31,12 @@ const callUciGet = rpc.declare({ object: 'uci', method: 'get', params: [ 'config
 const callUciSet = rpc.declare({ object: 'uci', method: 'set', params: [ 'config', 'section', 'values' ] });
 const callUciCommit = rpc.declare({ object: 'uci', method: 'commit', params: [ 'config' ] });
 const callSetDashboard = rpc.declare({
-	object: 'luci.carbon_update', method: 'set_dashboard',
+	object: 'luci.carbon_settings', method: 'set_dashboard',
 	params: [ 'action', 'hero', 'topology', 'sections', 'monitor', 'tiles', 'details' ],
 	expect: { '': {} }, reject: true
 });
 const callSetSimpleMenu = rpc.declare({
-	object: 'luci.carbon_update', method: 'set_simple_menu',
+	object: 'luci.carbon_settings', method: 'set_simple_menu',
 	params: [ 'action', 'common', 'system' ],
 	expect: { '': {} }, reject: true
 });

@@ -32,7 +32,7 @@ cp -R "$ROOT/htdocs/." "$DATA/www/"
 cp -R "$ROOT/ucode/." "$DATA/usr/share/ucode/luci/"
 cp -R "$ROOT/root/." "$DATA/"
 chmod 0755 "$DATA/etc/uci-defaults/30_luci-theme-carbon"
-chmod 0755 "$DATA/usr/libexec/rpcd/luci.carbon_update"
+chmod 0755 "$DATA/usr/libexec/rpcd/luci.carbon_settings"
 find "$DATA" -name '.DS_Store' -exec rm {} +
 
 SIZE=$(du -sk "$DATA" | cut -f1)
@@ -41,7 +41,7 @@ SIZE=$(du -sk "$DATA" | cut -f1)
 cat > "$CTRL/control" <<EOF
 Package: $PKG
 Version: $FULLVER
-Depends: luci-base, curl, ca-bundle, flock
+Depends: luci-base
 Source: $PKG
 SourceName: $PKG
 License: Apache-2.0

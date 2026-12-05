@@ -4,24 +4,24 @@
 #
 #   sh carbon-install.sh               install or upgrade
 #   sh carbon-install.sh --trust-key   also trust Carbon's APK key for LuCI package uploads
-#   sh carbon-install.sh --files       only copy files (no package record, no online updates)
+#   sh carbon-install.sh --files       only copy files (no package record)
 #   sh carbon-install.sh uninstall     remove the theme
 #
 # The installer embeds the release's signed .apk, its .ipk and Carbon's public
 # key, and installs through the system package manager (apk or opkg), so
-# System → Carbon Theme Settings can update the theme later. The APK signature
+# future releases can be installed through apk/opkg. The APK signature
 # is verified with the embedded key in a private key directory: /etc/apk/keys
 # and signature checks stay untouched unless --trust-key is given. Missing
 # dependencies come from the firmware's own package feeds. If a native install
 # is impossible (e.g. offline without dependencies), the theme files are copied
-# instead and online updates stay disabled.
+# instead and package-managed upgrades stay unavailable.
 #
 set -e
 
 VERSION="@VERSION@"
 PKG=luci-theme-carbon
 ROOT="${CARBON_ROOT:-}"                             # tests only: alternate root with stub tools on PATH
-DEPS="${CARBON_DEPS-luci-base curl ca-bundle flock}"   # tests only: override the dependency list
+DEPS="${CARBON_DEPS-luci-base}"   # tests only: override the dependency list
 # Files written by the --files mode (and by installers before v1.1.3).
 FILE_PATHS="
 /www/luci-static/carbon
@@ -30,10 +30,12 @@ FILE_PATHS="
 /www/luci-static/resources/view/system/carbon-update.js
 /usr/share/ucode/luci/template/themes/carbon
 /usr/share/rpcd/acl.d/luci-theme-carbon.json
+/usr/share/rpcd/acl.d/luci-theme-carbon-settings.json
 /usr/share/rpcd/acl.d/luci-theme-carbon-update.json
 /usr/share/rpcd/ucode/luci.carbon_topology
 /usr/share/luci/menu.d/luci-theme-carbon.json
 /usr/share/carbon
+/usr/libexec/rpcd/luci.carbon_settings
 /usr/libexec/rpcd/luci.carbon_update
 /lib/upgrade/keep.d/luci-theme-carbon
 "
@@ -49,7 +51,7 @@ usage() {
 	say "Usage: sh $0 [install|uninstall] [--trust-key] [--files]"
 	say "  install      install or upgrade Carbon $VERSION through apk/opkg (default)"
 	say "  --trust-key  also add Carbon's public key to /etc/apk/keys for LuCI uploads"
-	say "  --files      copy files only; online updates are not available"
+	say "  --files      copy files only; package manager will not track this install"
 	say "  uninstall    remove the theme"
 }
 
@@ -112,6 +114,12 @@ remove_files() {
 			rm -rf "${ROOT}${p}"
 		fi
 	done
+}
+
+remove_legacy_updater() {
+	rm -f "$ROOT/usr/share/rpcd/acl.d/luci-theme-carbon-update.json" "$ROOT/usr/libexec/rpcd/luci.carbon_update"
+	rm -rf "$ROOT/tmp/carbon-update"
+	if [ -z "$ROOT" ] && command -v uci >/dev/null 2>&1 && uci -q get carbon.update >/dev/null 2>&1; then uci -q delete carbon.update; uci commit carbon >/dev/null 2>&1 || :; fi
 }
 
 install_files() {
@@ -210,13 +218,13 @@ do_install() {
 			# Never copy files over a registered package; the installed version keeps working.
 			die "the upgrade failed; Carbon $(pkg_version "$mgr" "$PKG") remains installed. See the messages above."
 		else
-			warn "falling back to copying files. The theme works, but online updates stay"
-			warn "disabled until Carbon is installed with apk/opkg (run this installer again later)."
+			warn "falling back to copying files. The theme works, but package manager will not track this install."
 		fi
 	elif [ -n "$mgr" ] && [ -n "$(pkg_version "$mgr" "$PKG")" ]; then
 		die "Carbon is installed with $mgr; upgrade it without --files"
 	fi
 	[ "$native" = 1 ] || install_files
+	remove_legacy_updater
 	[ "$TRUST_KEY" != 1 ] || [ -z "$mgr" ] || trust_key "$mgr"
 	activate
 	refresh_luci
@@ -224,12 +232,12 @@ do_install() {
 	say ""
 	if [ "$native" = 1 ]; then
 		say "Done. Carbon is installed with $mgr and is now the active theme."
-		say "Online updates: System → Carbon Theme Settings."
+		say "Theme settings: System → JDCloud Athena Settings."
 	else
 		say "Done. Carbon files were copied and Carbon is now the active theme."
 	fi
 	say "Refresh the LuCI page, then log out and back in once so the"
-	say "dashboard and updater permissions take effect."
+	say "dashboard and settings permissions take effect."
 }
 
 do_uninstall() {

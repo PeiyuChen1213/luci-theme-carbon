@@ -45,15 +45,15 @@ function settings({ tree = menu({ dashboard: custom }), enabled = false, writabl
 		nodes.push(node); return node;
 	};
 	const source = fs.readFileSync('htdocs/luci-static/resources/view/system/carbon-update.js', 'utf8');
-	const subject = new Function('view', 'rpc', 'poll', 'ui', 'markdown', 'home', 'document', 'E', 'L', 'window', '_', source)(
+	const subject = new Function('view', 'rpc', 'ui', 'request', 'home', 'E', 'L', 'window', '_', source)(
 		{ extend: value => value }, { declare: spec => async (...args) => {
-			if (spec.method === 'status') return { default_home: enabled };
+			if (spec.method === 'settings') return { default_home: enabled, logo: '' };
 			writes.push([spec.method, ...args]);
 			if (failure instanceof Error) throw failure;
 			if (failure) return { error: failure };
 			return { default_home: args[0] === '1' };
-		} }, { add() {} }, { menu: { load: async () => tree } }, { render: s => s }, home,
-		{ querySelectorAll: () => [] }, E, { hasViewPermission: () => writable }, {}, s => s
+		} }, { menu: { load: async () => tree } }, {}, home,
+		E, { hasViewPermission: () => writable }, {}, s => s
 	);
 	return { subject, nodes, writes };
 }

@@ -65,7 +65,7 @@ test('apk: installs the embedded signed package through apk with a private key d
 	assert.equal(code, 0, out);
 	assert.equal(r.version(), '9.9.9-r1');
 	assert.match(r.log(), /apk --keys-dir \S+ --repositories-file \/dev\/null --no-network verify \S+luci-theme-carbon\.apk/);
-	assert.match(r.log(), /apk add luci-base curl ca-bundle flock/, 'missing dependencies come from the feeds');
+	assert.match(r.log(), /apk add luci-base/, 'missing dependencies come from the feeds');
 	assert.match(r.log(), /apk --keys-dir \S+ --repositories-file \/dev\/null --no-network add \S+luci-theme-carbon\.apk/);
 	assert.equal(r.exists('etc/apk/keys/carbon-apk.pem'), false, 'system trust unchanged');
 	assert.equal(r.exists('www/luci-static/carbon'), false, 'no loose files copied');
@@ -96,8 +96,8 @@ test('offline without dependencies: falls back to copying files, with a warning'
 	assert.equal(code, 0, out);
 	assert.equal(r.version(), null);
 	assert.ok(r.exists('www/luci-static/carbon/carbon.css'));
-	assert.ok(r.exists('usr/libexec/rpcd/luci.carbon_update'));
-	assert.match(out, /online updates stay\s+WARNING: disabled|online updates stay/);
+	assert.ok(r.exists('usr/libexec/rpcd/luci.carbon_settings'));
+	assert.match(out, /package manager will not track this install/);
 });
 
 test('script-only install migrates to a registered package', () => {
@@ -117,7 +117,7 @@ test('script-only install migrates to a registered package', () => {
 });
 
 test('opkg: installs the embedded ipk; same version reinstalls; newer installed is kept', () => {
-	let r = router('opkg', { installed: { 'luci-base': '1', curl: '1', 'ca-bundle': '1', flock: '1' } });
+	let r = router('opkg', { installed: { 'luci-base': '1' } });
 	assert.equal(r.run().code, 0);
 	assert.equal(r.version(), VERSION);
 	assert.doesNotMatch(r.log(), /opkg update/, 'no feed access when dependencies are present');
@@ -135,27 +135,27 @@ test('opkg: compares OpenWrt 23.05 SDK versions without -r prefix consistently',
 	const base = VERSION.replace(/-r\d+$/, '');
 	const rel = Number(VERSION.replace(/^.*-r/, ''));
 	// Same logical version built by 23.05 SDK (X.Y.Z-N vs embedded X.Y.Z-rN) reinstalls cleanly
-	let r = router('opkg', { installed: { 'luci-theme-carbon': `${base}-${rel}`, 'luci-base': '1', curl: '1', 'ca-bundle': '1', flock: '1' } });
+	let r = router('opkg', { installed: { 'luci-theme-carbon': `${base}-${rel}`, 'luci-base': '1' } });
 	let res = r.run();
 	assert.equal(res.code, 0, res.out);
 	assert.match(r.log(), /opkg install --force-reinstall \S+\.ipk/);
 
 	// Newer revision built by 23.05 SDK (X.Y.Z-(N+1)) must not be downgraded by X.Y.Z-rN
-	r = router('opkg', { installed: { 'luci-theme-carbon': `${base}-${rel + 1}`, 'luci-base': '1', curl: '1', 'ca-bundle': '1', flock: '1' } });
+	r = router('opkg', { installed: { 'luci-theme-carbon': `${base}-${rel + 1}`, 'luci-base': '1' } });
 	res = r.run();
 	assert.equal(res.code, 0, res.out);
 	assert.match(res.out, /newer than this installer/);
 	assert.equal(r.version(), `${base}-${rel + 1}`);
 
 	// Older 23.05 SDK version upgrades normally
-	r = router('opkg', { installed: { 'luci-theme-carbon': '1.0.0-1', 'luci-base': '1', curl: '1', 'ca-bundle': '1', flock: '1' } });
+	r = router('opkg', { installed: { 'luci-theme-carbon': '1.0.0-1', 'luci-base': '1' } });
 	res = r.run();
 	assert.equal(res.code, 0, res.out);
 	assert.equal(r.version(), VERSION);
 });
 
 test('a failed upgrade of a registered package stops instead of copying files', () => {
-	const r = router('apk', { installed: { 'luci-theme-carbon': '1.0.0-r1', 'luci-base': '1', curl: '1', 'ca-bundle': '1', flock: '1' } });
+	const r = router('apk', { installed: { 'luci-theme-carbon': '1.0.0-r1', 'luci-base': '1' } });
 	const { code, out } = r.run([], { APK_ADD_RC: '1' });
 	assert.notEqual(code, 0);
 	assert.match(out, /remains installed/);

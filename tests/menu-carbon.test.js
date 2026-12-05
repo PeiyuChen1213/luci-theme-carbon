@@ -55,12 +55,12 @@ function load({ uci = {}, lang = 'en', info = {}, meminfo = null, dirs = {}, fil
 			if (object === 'uci' && method === 'get') return Promise.resolve((uci[args[0]] || {})[args[1]] || {});
 			if (object === 'uci' && method === 'set') { writes.push(['set', ...args]); return Promise.resolve(0); }
 			if (object === 'uci' && method === 'commit') { writes.push(['commit', ...args]); return Promise.resolve(0); }
-			if (object === 'luci.carbon_update' && method === 'set_dashboard') {
+			if (object === 'luci.carbon_settings' && method === 'set_dashboard') {
 				writes.push(['set_dashboard', ...args]);
 				if (typeof dashboardRpc === 'function') return dashboardRpc(...args);
 				return Promise.resolve({ dashboard_custom: args[0] !== 'reset' });
 			}
-			if (object === 'luci.carbon_update' && method === 'set_simple_menu') {
+			if (object === 'luci.carbon_settings' && method === 'set_simple_menu') {
 				writes.push(['set_simple_menu', ...args]);
 				if (typeof simpleMenuRpc === 'function') return simpleMenuRpc(...args);
 				return Promise.resolve({ simple_menu_custom: args[0] !== 'reset' });
@@ -255,13 +255,13 @@ test('switching language writes luci.main.lang only for installed languages', as
 	assert.equal(f.writes.length, 4);
 });
 
-test('dashboard mount passes SSR UCI layout and persists save/reset via luci.carbon_update', async () => {
+test('dashboard mount passes SSR UCI layout and persists save/reset via luci.carbon_settings', async () => {
 	const attr = 'hero=1;topology=1;sections=topology tiles monitor details;monitor=traffic:auto resources;tiles=wifi temp;details=clients';
 	const f = load({ dashboardAttr: attr });
-	const setDashDecl = f.rpcDecls.find((d) => d.object === 'luci.carbon_update' && d.method === 'set_dashboard');
+	const setDashDecl = f.rpcDecls.find((d) => d.object === 'luci.carbon_settings' && d.method === 'set_dashboard');
 	assert.ok(setDashDecl);
 	assert.deepEqual(JSON.parse(JSON.stringify(setDashDecl)), {
-		object: 'luci.carbon_update',
+		object: 'luci.carbon_settings',
 		method: 'set_dashboard',
 		params: ['action', 'hero', 'topology', 'sections', 'monitor', 'tiles', 'details'],
 		expect: { '': {} },
@@ -292,7 +292,7 @@ test('dashboard mount passes SSR UCI layout and persists save/reset via luci.car
 test('dashboard UCI save surfaces permission-denied errors distinctly', async () => {
 	const f = load({
 		dashboardAttr: '',
-		dashboardRpc: () => Promise.reject(new Error('RPC call to luci.carbon_update/set_dashboard failed with ubus code 6: Access denied'))
+		dashboardRpc: () => Promise.reject(new Error('RPC call to luci.carbon_settings/set_dashboard failed with ubus code 6: Access denied'))
 	});
 	let mountOpts;
 	f.context.window.Carbon = {
@@ -308,7 +308,7 @@ test('dashboard UCI save surfaces permission-denied errors distinctly', async ()
 	await assert.rejects(() => mountOpts.saveLayout({}), (err) => err && err.code === 'denied');
 });
 
-test('nav render passes SSR simple menu and persists save/reset via luci.carbon_update', async () => {
+test('nav render passes SSR simple menu and persists save/reset via luci.carbon_settings', async () => {
 	const attr = 'common=status/overview services/openclash;system=system/reboot';
 	const f = load({ simpleMenuAttr: attr });
 	let navModel;
@@ -354,7 +354,7 @@ test('nav render passes SSR simple menu and persists save/reset via luci.carbon_
 test('simple menu UCI save surfaces permission-denied errors distinctly', async () => {
 	const f = load({
 		simpleMenuAttr: '',
-		simpleMenuRpc: () => Promise.reject(new Error('RPC call to luci.carbon_update/set_simple_menu failed with ubus code 6: Access denied'))
+		simpleMenuRpc: () => Promise.reject(new Error('RPC call to luci.carbon_settings/set_simple_menu failed with ubus code 6: Access denied'))
 	});
 	let navModel;
 	f.context._ = (s) => s;

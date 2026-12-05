@@ -4,14 +4,14 @@
 
 从 **v1.0.1** 开始，Release 中的 APK 使用 Carbon 固定公钥对应的私钥签名。每台设备只需导入一次公钥，后续可以直接通过 LuCI 上传安装或升级，无需每次 SSH。v1.0.0 的旧 APK 未签名，导入公钥后也不能直接上传安装，请重新下载新版。
 
-> **最简单的方式：** 使用 Release 中的 `carbon-install.sh`。它内置签名 APK 和公钥，在独立的密钥目录中验签后通过 apk 安装，无需导入公钥，在线升级也可用。加 `--trust-key` 参数时会同时把公钥加入 `/etc/apk/keys`。下面的步骤用于在 LuCI 中手动上传 APK。
+> **最简单的方式：** 使用 Release 中的 `carbon-install.sh`。它内置签名 APK 和公钥，在独立的密钥目录中验签后通过 apk 安装，无需导入公钥，便于后续安装新版。加 `--trust-key` 参数时会同时把公钥加入 `/etc/apk/keys`。下面的步骤用于在 LuCI 中手动上传 APK。
 
 ### 首次配置：优先通过网页导入公钥
 
-1. 从 [Release](https://github.com/mrjoechen/luci-theme-carbon/releases/latest) 下载 `carbon-apk.pem` 和 `luci-theme-carbon-*.apk`。公钥也保存在仓库的 `keys/carbon-apk.pem`。
+1. 从 [Release](https://github.com/PeiyuChen1213/luci-theme-carbon/releases/latest) 下载 `carbon-apk.pem` 和 `luci-theme-carbon-*.apk`。公钥也保存在仓库的 `keys/carbon-apk.pem`。
 2. 切到 Carbon「专业」模式，在 **系统 → 管理权（Administration）→ 软件源公钥（Repo Public Keys）** 中，粘贴公钥文件的完整内容并点击「添加密钥」。有些版本也支持拖入公钥文件。此页面与 SSH 公钥页面不同。
 3. 在 **系统 → 软件包 → 上传软件包** 中上传新版 `.apk` 并安装。重复安装相同版本时，如界面提供「重新安装」选项，可勾选它。
-4. 刷新页面。首次安装更新器时，退出并重新登录 LuCI，使新增 RPC 权限生效；已有 v1.1.x 升级到 v1.1.2 或更新版本，只需刷新，无需退出。
+4. 刷新页面。更新主题设置权限后，必要时退出并重新登录 LuCI 使权限生效。
 
 菜单名称取决于固件翻译；较旧的 LuCI 可能没有公钥管理页。这种情况使用下面的一次性 SSH 配置，之后仍通过网页上传 APK。
 
@@ -23,7 +23,7 @@
 (
   set -eu
   key=/tmp/carbon-apk.pem
-  wget -O "$key" https://github.com/mrjoechen/luci-theme-carbon/releases/download/v1.0.1/carbon-apk.pem
+  wget -O "$key" https://github.com/PeiyuChen1213/luci-theme-carbon/releases/download/v1.0.1/carbon-apk.pem
   printf '%s  %s\n' c5187568040b024559e6dddbd752c4661455b0ccfb94a66b013f05eb28ef9a0b "$key" | sha256sum -c -
   mkdir -p /etc/apk/keys
   cp "$key" /etc/apk/keys/carbon-apk.pem
@@ -48,14 +48,14 @@ c5187568040b024559e6dddbd752c4661455b0ccfb94a66b013f05eb28ef9a0b
 
 ## English
 
-The simplest route is the release's `carbon-install.sh`: it embeds the signed APK and the public key, verifies the APK in a private key directory and installs it with apk — no key import needed, and online updates work. `--trust-key` additionally adds the key to `/etc/apk/keys`. The steps below are for manual LuCI uploads.
+The simplest route is the release's `carbon-install.sh`: it embeds the signed APK and the public key, verifies the APK in a private key directory and installs it with apk — no key import needed. `--trust-key` additionally adds the key to `/etc/apk/keys`. The steps below are for manual LuCI uploads.
 
 Release APKs are individually signed starting with **v1.0.1**. Import the Carbon public key once per device; subsequent installs and upgrades can use LuCI's package upload. The old v1.0.0 APK is unsigned and must be replaced with a new download.
 
-1. Download `carbon-apk.pem` and the APK from [Releases](https://github.com/mrjoechen/luci-theme-carbon/releases/latest).
+1. Download `carbon-apk.pem` and the APK from [Releases](https://github.com/PeiyuChen1213/luci-theme-carbon/releases/latest).
 2. In Carbon's **Pro** mode, open **System → Administration → Repo Public Keys** if your firmware provides it. Paste the full public key and click **Add key**. This is separate from SSH authorized keys.
 3. Open **System → Software → Upload Package**, select the APK and install. Select reinstall if the interface offers it when installing the same version again.
-4. Refresh and log out/back in.
+4. Refresh and log out/back in if the settings RPC permissions changed.
 
 Older LuCI versions need a one-time SSH import: use the shell block above, which verifies the public PEM's SHA-256 before copying it to `/etc/apk/keys/carbon-apk.pem`. If the router cannot download the key, copy it from your computer to `/tmp/carbon-apk.pem` and skip `wget`. No global signature bypass is needed.
 

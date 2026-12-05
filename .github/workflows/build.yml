@@ -22,7 +22,7 @@ env:
 jobs:
   # Lint + SDK-free artifacts: the universal install script and a plain .ipk
   package:
-    name: Install script
+    name: Theme package
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -56,7 +56,7 @@ jobs:
           node -e "new Function(require('fs').readFileSync('htdocs/luci-static/resources/view/system/carbon-update.js', 'utf8'))"
           node --test tests/*.test.js
           python3 -m json.tool root/usr/share/rpcd/acl.d/luci-theme-carbon.json > /dev/null
-          python3 -m json.tool root/usr/share/rpcd/acl.d/luci-theme-carbon-update.json > /dev/null
+          python3 -m json.tool root/usr/share/rpcd/acl.d/luci-theme-carbon-settings.json > /dev/null
           python3 -m json.tool root/usr/share/luci/menu.d/luci-theme-carbon.json > /dev/null
           for f in scripts/*.sh tests/*.sh root/etc/uci-defaults/* root/usr/libexec/rpcd/*; do sh -n "$f"; done
           cmp keys/carbon-apk.pem root/usr/share/carbon/keys/carbon-apk.pem
@@ -81,16 +81,14 @@ jobs:
           name: ipk-standalone
           path: dist-ipk/*.ipk
 
-  updater:
-    name: Online update integration tests
+  integration:
+    name: Installer and template integration
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
-      - run: python3 tests/update-integration.py
-      - run: python3 tests/opkg-update.py
       - run: python3 tests/installer-integration.py
       - name: Test theme templates and topology plugin with OpenWrt ucode
         run: |
@@ -219,7 +217,7 @@ jobs:
   release:
     name: Publish release
     if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
-    needs: [package, sdk, updater, browser]
+    needs: [package, sdk, integration, browser]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -263,7 +261,7 @@ jobs:
             sh -c 'sh scripts/sign-apk.sh /signing/private.pem keys/carbon-apk.pem assets/*.apk'
 
       # The installer embeds the signed APK and the SDK IPK so it installs through
-      # apk/opkg (online updates work) and verifies the APK with the bundled key.
+      # apk/opkg and verifies the APK with the bundled key.
       - name: Build installer with the release packages
         run: |
           set -eu

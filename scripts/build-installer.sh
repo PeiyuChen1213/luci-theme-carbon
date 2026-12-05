@@ -6,7 +6,7 @@
 # Usage: sh scripts/build-installer.sh [output-dir] [--ipk FILE] [--apk FILE] [--key FILE]
 #   --ipk  .ipk to embed for opkg (default: built with scripts/build-ipk.sh)
 #   --apk  signed .apk to embed for apk systems (release builds). Without it,
-#          apk systems fall back to copying files (no online updates).
+#          apk systems fall back to copying files (no package record).
 #   --key  public key that verifies --apk (default: keys/carbon-apk.pem)
 #
 # The --files payload is taken from the .ipk, so both install modes ship
