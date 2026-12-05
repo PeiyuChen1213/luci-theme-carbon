@@ -1411,7 +1411,9 @@
 		const colLink = h('div', { class: 'cb-topo-col cb-topo-col-link' }, [n.link]);
 
 		// 3. Center hub: this router
-		n.routerIco = h('span', { class: 'cb-topo-logo', html: C.logo() });
+		n.routerIco = h('span', { class: 'cb-topo-logo cb-topo-device', 'aria-hidden': 'true' }, [
+			h('img', { src: '/luci-static/carbon/athena-router.png', alt: '', width: '300', height: '300', loading: 'lazy', decoding: 'async' })
+		]);
 		n.rtTitle = h('span', { class: 'cb-topo-title' });
 		n.rtModel = h('span', { class: 'cb-topo-sub' });
 		n.rtIp = h('span', { class: 'cb-topo-sub cb-mono' });
