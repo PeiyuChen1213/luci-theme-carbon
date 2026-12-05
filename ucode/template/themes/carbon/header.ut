@@ -49,7 +49,7 @@
 		carbon_version = 'dev';
 
 	/* Custom logo (System → Carbon Theme Settings); the mtime busts caches. */
-	let carbon_logo = `${media}/logo.svg?v=${carbon_version}`, carbon_custom = false;
+	let carbon_logo = `${media}/router-logo.png?v=${carbon_version}`, carbon_custom = false;
 	for (let ext in [ 'svg', 'png', 'webp', 'jpg', 'gif' ]) {
 		const st = stat(`/www${media}/custom/logo.${ext}`);
 		if (!carbon_custom && st?.type == 'file') {
@@ -117,8 +117,8 @@
 				<a class="cb-brand" href="{{ dispatcher.build_url('admin', 'status', 'overview') }}">
 					<img class="cb-brand-logo" src="{{ carbon_logo }}" alt=""{{ carbon_custom ? ' data-custom' : '' }}>
 					<span class="cb-brand-text">
-						<strong>{{ hostname }}</strong>
-						{% if (model): %}<small>{{ model }}</small>{% endif %}
+						<strong>京东云无线宝</strong>
+						<small>{{ hostname }}{% if (model): %} · {{ model }}{% endif %}</small>
 					</span>
 				</a>
 				<div class="cb-mode" id="cb-mode"></div>

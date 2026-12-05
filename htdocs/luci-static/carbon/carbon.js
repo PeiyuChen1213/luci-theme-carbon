@@ -204,7 +204,7 @@
 		'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
 		(ICONS[name] || ICONS.square) + '</svg>';
 
-	const LOGO = '<img class="cb-jd-logo" src="/luci-static/carbon/logo.svg?v=1.2.2-r3" alt="京东云">';
+	const LOGO = '<img class="cb-jd-logo" src="/luci-static/carbon/router-logo.png?v=1.2.2-r4" alt="京东云无线宝">';
 	let logoSeq = 0;
 	const logo = C.logo = () => LOGO.replace(/\bcb-logo-/g, 'cb-h' + (++logoSeq) + '-');
 
@@ -1066,16 +1066,6 @@
 			themeHost.appendChild(segmented(
 				APPEARANCES.map((v) => ({ value: v, title: appearanceLabel(v), html: icon(APPEARANCE_ICON[v]) })),
 				C.appearance.get(), (v) => C.appearance.set(v), t('Appearance')));
-		}
-
-		const toolbar = document.querySelector('.cb-toolbar');
-		if (toolbar && !toolbar.querySelector('.cb-github')) {
-			toolbar.appendChild(h('a', {
-				class: 'cb-github', href: 'https://github.com/mrjoechen/luci-theme-carbon',
-				target: '_blank', rel: 'noopener noreferrer',
-				title: t('GitHub (opens in a new tab)'), 'aria-label': t('GitHub (opens in a new tab)'),
-				html: icon('github')
-			}));
 		}
 
 		const collapse = document.getElementById('cb-collapse');

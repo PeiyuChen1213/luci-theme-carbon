@@ -317,8 +317,8 @@ form.inline { display: inline; margin: 0; }
 	text-decoration: none;
 }
 .cb-brand-logo {
-	width: 118px;
-	height: 32px;
+	width: 38px;
+	height: 38px;
 	flex: none;
 	object-fit: contain;
 	border-radius: 0;
@@ -806,7 +806,7 @@ form.inline { display: inline; margin: 0; }
 	align-items: center;
 	gap: 12px;
 	min-height: 52px;
-	padding: 8px 28px 8px 16px;
+	padding: 8px 16px;
 	background: var(--cb-bg);
 	border-bottom: .5px solid transparent;
 	transition: border-color .2s var(--cb-ease);
@@ -868,21 +868,6 @@ form.inline { display: inline; margin: 0; }
 .cb-appearance:empty { display: none; }
 .cb-appearance .cb-seg-btn { height: 26px; min-width: 32px; padding: 0 8px; }
 .cb-appearance .cb-seg-btn svg { width: 15px; height: 15px; }
-
-.cb-github {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	flex: none;
-	width: 32px;
-	height: 32px;
-	border-radius: 8px;
-	color: var(--cb-text-2);
-	transition: color .2s var(--cb-ease), background .2s var(--cb-ease);
-}
-.cb-github svg { width: 19px; height: 19px; }
-.cb-github:hover { color: var(--cb-accent); background: var(--cb-hover); }
-.cb-github:focus-visible { outline: 2px solid var(--cb-accent); outline-offset: 2px; }
 
 .cb-indicators,
 #indicators {
@@ -962,8 +947,8 @@ body.cb-login {
 .cb-login-wrap { width: 100%; max-width: 380px; }
 .cb-login-brand { text-align: center; margin-bottom: 22px; }
 .cb-login-logo {
-	width: min(220px, 80vw);
-	height: 48px;
+	width: 72px;
+	height: 72px;
 	object-fit: contain;
 	border-radius: 0;
 	box-shadow: none;
@@ -2771,7 +2756,7 @@ textarea#syslog {
 	padding: 20px 22px;
 }
 .cb-hero-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.cb-hero-icon { width: 132px; height: 32px; flex: none; }
+.cb-hero-icon { width: 52px; height: 52px; flex: none; }
 .cb-hero-icon :is(svg, img) { width: 100%; height: 100%; display: block; }
 .cb-hero-icon.custom { width: 52px; height: 52px; }
 .cb-hero-icon img { object-fit: contain; border-radius: 12px; }
@@ -3815,8 +3800,8 @@ button.cb-topo-node:active { transform: scale(.985); }
 	font-weight: 500;
 }
 .cb-topo-logo {
-	width: 92px;
-	height: 30px;
+	width: 40px;
+	height: 40px;
 	flex: none;
 	filter: none;
 }
