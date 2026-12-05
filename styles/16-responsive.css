@@ -57,6 +57,20 @@ body:has(#maincontent .table) { --cb-content-max: var(--cb-content-wide); }
 @media (max-width: 760px) {
 	.cb-dash { gap: 12px; }
 	.cb-card { padding: 16px; }
+	/* LuCI's overview memory/storage meters have a long value in the progressbar
+	   title. Stack the label and meter on phones so neither the title nor the
+	   bar is squeezed into the table's desktop 33/67 split. */
+	[data-page="admin-status-overview"] .table .tr:has(> .td .cbi-progressbar) > .td {
+		flex: 1 1 100%;
+		width: 100%;
+		box-sizing: border-box;
+		overflow: visible;
+	}
+	[data-page="admin-status-overview"] .cbi-progressbar {
+		width: 100%;
+		min-width: 0;
+	}
+	[data-page="admin-status-overview"] .cbi-progressbar::before { white-space: normal; }
 	.cb-hero { padding: 18px 16px; }
 	.cb-sheet {
 		top: auto;
