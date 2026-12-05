@@ -205,7 +205,7 @@
 		(ICONS[name] || ICONS.square) + '</svg>';
 
 	const BRAND = 'JDCloud Athena';
-	const LOGO = '<img class="cb-jd-logo" src="/luci-static/carbon/router-logo.png?v=1.2.2-r8" alt="JDCloud Athena">';
+	const LOGO = '<img class="cb-jd-logo" src="/luci-static/carbon/router-logo.png?v=1.2.2-r9" alt="JDCloud Athena">';
 	let logoSeq = 0;
 	const logo = C.logo = () => LOGO.replace(/\bcb-logo-/g, 'cb-h' + (++logoSeq) + '-');
 
@@ -3643,8 +3643,14 @@
 			function buildResources(span) {
 				const ringCpu = h('div'), ringMem = h('div'), ringDisk = h('div');
 				const memTitle = h('span');
-				const membar = h('div', { class: 'cb-membar' });
-				const memLegend = h('div', { class: 'cb-legend' });
+				const memColors = [COLORS.orange, COLORS.yellow, 'var(--cb-gray)'];
+				const memNames = [t('Used'), t('Cache'), t('Free')];
+				const memSegments = memColors.map((color) => h('i', { style: '--c:' + color + ';flex-basis:0%' }));
+				const membar = h('div', { class: 'cb-membar' }, memSegments);
+				const memLegendLabels = memNames.map(() => h('span'));
+				const memLegend = h('div', { class: 'cb-legend' }, memColors.map((color, i) =>
+					h('span', { style: '--c:' + color }, [h('i'), memLegendLabels[i]])
+				));
 				const kv = h('ul', { class: 'cb-kv' });
 				const el = card('cb-resources span-' + span, t('Resources'), null, [
 					h('div', { class: 'cb-res-body' }, [
@@ -3661,7 +3667,7 @@
 				el.dataset.panelKey = 'resources';
 				dash.appendChild(el);
 				view.resources = {
-					el: el, memTitle: memTitle, membar: membar, memLegend: memLegend, kv: kv,
+					el: el, memTitle: memTitle, membar: membar, memLegend: memLegend, memSegments: memSegments, memLegendLabels: memLegendLabels, kv: kv, kvKey: null,
 					rCpu: new Ring(ringCpu, { color: COLORS.blue, label: t('CPU') }),
 					rMem: new Ring(ringMem, { color: COLORS.orange, label: t('Memory') }),
 					rDisk: new Ring(ringDisk, { color: COLORS.purple, label: t('Storage') })
@@ -3714,7 +3720,7 @@
 					filterBar, rateNote, list, more
 				]);
 				dash.appendChild(el);
-				view.clients = { el: el, count: count, filterBar: filterBar, filterChip: filterChip, filterChipText: filterChipText, list: list, more: more, rateNote: rateNote, rateNodes: new Map() };
+				view.clients = { el: el, count: count, filterBar: filterBar, filterChip: filterChip, filterChipText: filterChipText, list: list, more: more, rateNote: rateNote, rateNodes: new Map(), renderKey: null };
 			}
 
 			function buildWireless() {
@@ -3725,7 +3731,7 @@
 					list
 				]);
 				dash.appendChild(el);
-				view.wireless = { el: el, count: count, list: list };
+				view.wireless = { el: el, count: count, list: list, renderKey: null };
 			}
 
 			function buildInterfaces() {
@@ -3735,7 +3741,7 @@
 					list
 				]);
 				dash.appendChild(el);
-				view.interfaces = { el: el, list: list };
+				view.interfaces = { el: el, list: list, renderKey: null };
 			}
 
 			/* ---------------- painters (pure render from cached st into active view) ---------------- */
@@ -3848,6 +3854,13 @@
 			function paintIfaces() {
 				if (!view.interfaces || !st.fetched.ifs) return;
 				const list = st.ifs;
+				const renderKey = JSON.stringify(list && list.filter((i) => i.interface !== 'loopback').map((i) => {
+					const v4 = (i['ipv4-address'] || [])[0];
+					const v6 = (i['ipv6-address'] || [])[0] || ((i['ipv6-prefix-assignment'] || [])[0] || {})['local-address'];
+					return [i.interface, i.proto, v4 ? v4.address + '/' + v4.mask : (v6 ? v6.address + '/' + v6.mask : ''), !!i.up, hasDefaultRoute(i)];
+				}));
+				if (view.interfaces.renderKey === renderKey) return;
+				view.interfaces.renderKey = renderKey;
 				view.interfaces.list.innerHTML = '';
 				if (!list) { view.interfaces.list.appendChild(h('li', { class: 'cb-empty', text: t('Unavailable') })); return; }
 				list.filter((i) => i.interface !== 'loopback').forEach((i) => {
@@ -3893,8 +3906,6 @@
 						(list ? t('Known to this router') : t('Unavailable'));
 				}
 				if (!view.clients) return;
-				view.clients.list.innerHTML = '';
-				view.clients.rateNodes.clear();
 				const filter = st.clientFilter;
 				view.clients.filterBar.classList.toggle('hidden', !filter);
 				if (filter) {
@@ -3902,6 +3913,10 @@
 					view.clients.filterChip.setAttribute('aria-label', filter.label ? t('Clear filter') + ': ' + filter.label : t('Clear filter'));
 				}
 				if (!list) {
+					if (view.clients.renderKey === 'unavailable') { paintDeviceRates(); return; }
+					view.clients.renderKey = 'unavailable';
+					view.clients.list.innerHTML = '';
+					view.clients.rateNodes.clear();
 					view.clients.count.textContent = '';
 					view.clients.list.appendChild(h('li', { class: 'cb-empty', text: t('Unavailable') }));
 					view.clients.more.classList.add('hidden');
@@ -3909,6 +3924,21 @@
 				}
 				const filtered = filter ? list.filter((d) => matchesClientFilter(d, filter)) : list;
 				view.clients.count.textContent = filter ? filtered.length + ' / ' + list.length : String(list.length);
+				const cols = typeof getComputedStyle === 'function' ? String(getComputedStyle(view.clients.list).gridTemplateColumns || '') : '';
+				const collapsed = cols.trim().split(/\s+/).filter(Boolean).length > 1 ? 12 : 8;
+				const limit = st.showAll ? filtered.length : collapsed;
+				const visible = filtered.slice(0, limit);
+				const renderKey = JSON.stringify([filter && [filter.type, filter.ifname, filter.label], st.showAll, collapsed, limit, filtered.length, list.length, visible.map((l) => {
+					const id = C.identify(l.hostname, l.macaddr);
+					const kind = id.brand ? id.brand.n : (id.type ? t(TYPE_LABEL[id.type]) : null);
+					const lease = l.gateway ? t('Gateway') : (l.lease ? t('DHCP lease') + (l.expires > 0 ? ' · ' + t('%s left', fmt.duration(l.expires)) : '') : (l.active && !l.wifi ? t('Neighbor entry') : ''));
+					const wifi = l.wifi ? [l.wifi.band, l.wifi.signal != null ? l.wifi.signal + ' dBm' : null].filter(Boolean).join(' · ') : '';
+					return [l.macaddr, l.hostname, kind, l.ipaddr, l.ip6addr, l.gateway, lease, wifi, id.priv];
+				})]);
+				if (view.clients.renderKey === renderKey) { paintDeviceRates(); return; }
+				view.clients.renderKey = renderKey;
+				view.clients.list.innerHTML = '';
+				view.clients.rateNodes.clear();
 				if (!list.length) {
 					view.clients.list.appendChild(h('li', { class: 'cb-empty', text: t('No devices yet') }));
 				}
@@ -3920,9 +3950,6 @@
 						showAllBtn
 					]));
 				}
-				const cols = typeof getComputedStyle === 'function' ? String(getComputedStyle(view.clients.list).gridTemplateColumns || '') : '';
-				const collapsed = cols.trim().split(/\s+/).filter(Boolean).length > 1 ? 12 : 8;
-				const limit = st.showAll ? filtered.length : collapsed;
 				filtered.slice(0, limit).forEach((l) => {
 					const id = C.identify(l.hostname, l.macaddr);
 					const kind = id.brand ? id.brand.n : (id.type ? t(TYPE_LABEL[id.type]) : null);
@@ -3979,6 +4006,9 @@
 				const active = rows.filter((x) => x.on);
 				const total = summary.totalClients != null ? summary.totalClients : st.wifiCount;
 				applyDetailSpans();
+				const renderKey = JSON.stringify([st.noRadio, !!w, total, rows.map((x) => [x.ifname, x.ssid, x.band, x.bandKey, x.on, x.clients, x.meta, x.sub])]);
+				if (view.wireless && view.wireless.renderKey === renderKey) return;
+				if (view.wireless) view.wireless.renderKey = renderKey;
 				if (view.wireless && !st.noRadio) {
 					view.wireless.count.textContent = (active.length && total != null) ? String(total) : '';
 					view.wireless.list.innerHTML = '';
@@ -4068,6 +4098,13 @@
 			function paintKv() {
 				if (!view.resources) return;
 				const kv = view.resources.kv;
+				const kvKey = JSON.stringify([
+					st.info && Array.isArray(st.info.load) ? st.info.load.map((x) => (x / 65536).toFixed(2)) : null,
+					st.cpuCores,
+					(st.temps || []).slice(0, 3).map((x) => [x.name, (x.value / 1000).toFixed(1)])
+				]);
+				if (view.resources.kvKey === kvKey) return;
+				view.resources.kvKey = kvKey;
 				kv.innerHTML = '';
 				if (st.info && Array.isArray(st.info.load) && st.info.load.length >= 3) {
 					const load1 = st.info.load[0] / 65536;
@@ -4110,13 +4147,9 @@
 							}
 							view.resources.rMem.set(used / m.total * 100, fmt.pair(used, m.total));
 							view.resources.memTitle.textContent = fmt.bytesStr(m.total);
-							view.resources.membar.innerHTML = '';
-							[[used, COLORS.orange, t('Used')], [cache, COLORS.yellow, t('Cache')], [free, 'var(--cb-fill)', t('Free')]].forEach((s) => {
-								view.resources.membar.appendChild(h('i', { style: '--c:' + s[1] + ';flex-basis:' + (s[0] / m.total * 100).toFixed(2) + '%' }));
-							});
-							view.resources.memLegend.innerHTML = '';
-							[[used, COLORS.orange, t('Used')], [cache, COLORS.yellow, t('Cache')], [free, 'var(--cb-gray)', t('Free')]].forEach((s) => {
-								view.resources.memLegend.appendChild(h('span', { style: '--c:' + s[1] }, [h('i'), s[2] + ' ' + fmt.bytesStr(s[0])]));
+							[[used, t('Used')], [cache, t('Cache')], [free, t('Free')]].forEach((s, i) => {
+								view.resources.memSegments[i].style.flexBasis = (s[0] / m.total * 100).toFixed(2) + '%';
+								view.resources.memLegendLabels[i].textContent = s[1] + ' ' + fmt.bytesStr(s[0]);
 							});
 						}
 						const root = info.root || {};
@@ -5321,12 +5354,10 @@
 			};
 
 			if (computeNeeds(activeLayout).board) safe(P.board).then((b) => { if (b) { st.board = b; paintBoard(); paintTopology(); } });
-			slow().then(() => {
-				loop(fast, 2000);
-				setTimeout(() => loop(slow, 10000), 10000);
-			});
+			loop(fast, 2000);
+			loop(slow, 10000);
+			loop(mid, 3000);
 			loop(pollTopologyBackend, 10000);
-			loop(mid, 5000);
 			if (typeof P.deviceTraffic === 'function') loop(readDeviceRates, 5000);
 
 			if (window.location && window.location.hash === '#customize') {
