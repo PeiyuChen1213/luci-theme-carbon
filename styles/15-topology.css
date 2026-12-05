@@ -76,8 +76,13 @@
 .cb-topo-stage {
 	position: relative;
 	isolation: isolate;
-	padding: 6px 4px;
-	margin: -4px;
+	padding: 12px 10px;
+	margin: 0;
+	border: 1px solid color-mix(in srgb, var(--cb-accent) 8%, var(--cb-border));
+	border-radius: 16px;
+	background:
+		radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--cb-accent) 5%, transparent), transparent 66%),
+		var(--cb-card-2);
 }
 .cb-topo-wires {
 	position: absolute;
@@ -104,9 +109,9 @@
 	stroke-linejoin: round;
 	transition: stroke .25s var(--cb-ease), stroke-opacity .25s var(--cb-ease);
 }
-.cb-topo-wire.is-main { stroke-width: 1.75; }
-.cb-topo-wire.is-active { stroke: var(--c, var(--cb-accent)); stroke-opacity: .3; }
-:root[data-darkmode="true"] .cb-topo-wire.is-active { stroke-opacity: .36; }
+.cb-topo-wire.is-main { stroke-width: 1.85; }
+.cb-topo-wire.is-active { stroke: var(--c, var(--cb-accent)); stroke-opacity: .38; }
+:root[data-darkmode="true"] .cb-topo-wire.is-active { stroke-opacity: .42; }
 
 .cb-topo-pin {
 	fill: var(--cb-card-solid);
@@ -209,8 +214,17 @@ button.cb-topo-node:active { transform: scale(.985); }
 }
 .cb-topo-logo :is(svg, img) { width: 100%; height: 100%; display: block; object-fit: contain; border-radius: 10px; }
 .cb-topo-logo img.cb-jd-logo { border-radius: 0; }
-.cb-topo-device { width: 84px; height: 84px; display: grid; place-items: center; }
+.cb-topo-device {
+	width: 84px;
+	height: 84px;
+	display: grid;
+	place-items: center;
+	border: 1px solid color-mix(in srgb, var(--cb-accent) 9%, transparent);
+	border-radius: 20px;
+	background: color-mix(in srgb, var(--cb-accent) 5%, transparent);
+}
 .cb-topo-device img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 5px rgba(17, 44, 91, .16)); }
+:root[data-darkmode="true"] .cb-topo-device { border-color: color-mix(in srgb, var(--cb-accent) 16%, transparent); background: color-mix(in srgb, var(--cb-accent) 9%, transparent); }
 
 .cb-topo-body {
 	flex: 1 1 auto;
@@ -278,9 +292,9 @@ button.cb-topo-node:active { transform: scale(.985); }
 	max-width: 100%;
 	padding: 7px 12px;
 	border-radius: 13px;
-	border: 1px solid var(--cb-border);
-	background: var(--cb-popover);
-	box-shadow: 0 4px 16px -8px rgba(15, 23, 42, .16), inset 0 1px 0 rgba(255, 255, 255, .75);
+	border: 1px solid color-mix(in srgb, var(--cb-accent) 13%, var(--cb-border));
+	background: color-mix(in srgb, var(--cb-accent) 4%, var(--cb-popover));
+	box-shadow: 0 5px 16px -10px color-mix(in srgb, var(--cb-accent) 28%, rgba(15, 23, 42, .2)), inset 0 1px 0 rgba(255, 255, 255, .75);
 	text-align: center;
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
@@ -537,6 +551,7 @@ button.cb-topo-node:active { transform: scale(.985); }
 /* Phone & narrow-container vertical tree with left-rail rounded elbows */
 @container (max-width: 500px) {
 	.cb-topo-legend { display: none; }
+	.cb-topo-stage { padding: 9px 8px; border-radius: 14px; }
 	.cb-topo-grid {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto;
@@ -561,6 +576,7 @@ button.cb-topo-node:active { transform: scale(.985); }
 }
 @media (max-width: 719px) {
 	.cb-topo-legend { display: none; }
+	.cb-topo-stage { padding: 9px 8px; border-radius: 14px; }
 	.cb-topo-grid {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto;
