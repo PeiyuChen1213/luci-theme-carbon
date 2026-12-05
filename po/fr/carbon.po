@@ -368,12 +368,6 @@ msgid "Invalid simple menu configuration."
 msgstr "Configuration du menu simple invalide."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
-#: root/usr/share/luci/menu.d/luci-theme-carbon.json
-msgid "JDCloud Athena Settings"
-msgstr "Paramètres de JDCloud Athena"
-
-#: htdocs/luci-static/carbon/carbon.js
 msgid "Keep at least one menu item."
 msgstr "Conservez au moins un élément de menu."
 
@@ -693,6 +687,12 @@ msgstr "Tablette"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Temperature"
 msgstr "Température"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
+#: root/usr/share/luci/menu.d/luci-theme-carbon.json
+msgid "Theme Settings"
+msgstr "Paramètres du thème"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Traffic interface"

@@ -9,7 +9,7 @@ const source = fs.readFileSync('htdocs/luci-static/resources/menu-carbon.js', 'u
 
 function fixture({ stamp, memory = false, fail = false } = {}) {
 	const oldMenu = { title: 'Carbon Update' };
-	const newMenu = { title: 'JDCloud Athena Settings' };
+	const newMenu = { title: 'Theme Settings' };
 	const data = { menu: oldMenu, 'carbon-menu-version': stamp, tab: { selected: 3 }, auth: 'unchanged' };
 	let requests = 0, rendered;
 	const session = {

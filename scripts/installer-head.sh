@@ -231,7 +231,7 @@ do_install() {
 	say ""
 	if [ "$native" = 1 ]; then
 		say "Done. Carbon is installed with $mgr and is now the active theme."
-		say "Theme settings: System → JDCloud Athena Settings."
+		say "Theme settings: System → Theme Settings."
 	else
 		say "Done. Carbon files were copied and Carbon is now the active theme."
 	fi

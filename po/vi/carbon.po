@@ -368,12 +368,6 @@ msgid "Invalid simple menu configuration."
 msgstr "Cấu hình menu đơn giản không hợp lệ."
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
-#: root/usr/share/luci/menu.d/luci-theme-carbon.json
-msgid "JDCloud Athena Settings"
-msgstr "Cài đặt JDCloud Athena"
-
-#: htdocs/luci-static/carbon/carbon.js
 msgid "Keep at least one menu item."
 msgstr "Giữ ít nhất một mục menu."
 
@@ -693,6 +687,12 @@ msgstr "Máy tính bảng"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Temperature"
 msgstr "Nhiệt độ"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
+#: root/usr/share/luci/menu.d/luci-theme-carbon.json
+msgid "Theme Settings"
+msgstr "Cài đặt giao diện"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Traffic interface"

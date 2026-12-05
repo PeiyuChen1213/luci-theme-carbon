@@ -340,7 +340,7 @@
 		] },
 		{ group: N_('System'), items: [
 			{ title: N_('Software'), icon: 'box', paths: ['system/package-manager', 'system/opkg'] },
-			{ title: N_('JDCloud Athena Settings'), icon: 'carbon', paths: ['system/jdcloud-athena', 'system/carbon-update'] },
+			{ title: N_('Theme Settings'), icon: 'carbon', paths: ['system/jdcloud-athena', 'system/carbon-update'] },
 			{ title: N_('Password'), icon: 'key', paths: ['system/admin'] },
 			{ title: N_('Backup & Upgrade'), icon: 'download', paths: ['system/flash'] },
 			{ title: N_('Reboot'), icon: 'power', paths: ['system/reboot'] }

@@ -1947,7 +1947,7 @@ test('settings page: Athena customization controls render without logo upload co
 		const { page, context, errors } = await open('/src/tests/fixtures/settings.html', { width });
 		try {
 			await page.waitForSelector('body[data-ready]');
-			assert.equal(await page.getByText('JDCloud Athena Settings', { exact: true }).count(), 1);
+			assert.equal(await page.getByText('Theme Settings', { exact: true }).count(), 1);
 			assert.equal(await page.locator('.cb-logo-actions, #carbon-logo-file').count(), 0);
 			assert.equal(await page.locator('.cb-settings-actions').count(), 2);
 			const stray = await page.evaluate(() => [...document.querySelectorAll('#view *')].flatMap((el) => [...el.childNodes])

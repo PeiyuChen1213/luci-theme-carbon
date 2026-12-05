@@ -1,6 +1,6 @@
 {
   "admin/system/carbon-update": {
-    "title": "JDCloud Athena Settings",
+    "title": "Theme Settings",
     "order": 95,
     "action": { "type": "view", "path": "system/jdcloud-athena" },
     "depends": { "acl": [ "luci-theme-carbon-settings" ] }

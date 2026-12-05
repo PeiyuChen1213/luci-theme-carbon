@@ -368,12 +368,6 @@ msgid "Invalid simple menu configuration."
 msgstr "簡易選單設定無效。"
 
 #: htdocs/luci-static/carbon/carbon.js
-#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
-#: root/usr/share/luci/menu.d/luci-theme-carbon.json
-msgid "JDCloud Athena Settings"
-msgstr "JDCloud Athena 設定"
-
-#: htdocs/luci-static/carbon/carbon.js
 msgid "Keep at least one menu item."
 msgstr "至少保留一個選單項目。"
 
@@ -693,6 +687,12 @@ msgstr "平板"
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Temperature"
 msgstr "溫度"
+
+#: htdocs/luci-static/carbon/carbon.js
+#: htdocs/luci-static/resources/view/system/jdcloud-athena.js
+#: root/usr/share/luci/menu.d/luci-theme-carbon.json
+msgid "Theme Settings"
+msgstr "主題設定"
 
 #: htdocs/luci-static/carbon/carbon.js
 msgid "Traffic interface"

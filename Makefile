@@ -10,7 +10,7 @@ LUCI_DEPENDS:=+luci-base
 LUCI_PKGARCH:=all
 
 PKG_VERSION:=1.2.2
-PKG_RELEASE:=19
+PKG_RELEASE:=20
 PKG_LICENSE:=Apache-2.0
 
 # Keep modern CSS/JS intact (csstidy/jsmin do not understand

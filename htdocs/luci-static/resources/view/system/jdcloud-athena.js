@@ -5,7 +5,7 @@
 'require carbon.home as home';
 
 /*
- * System → JDCloud Athena Settings. Settings are stored by the local luci.carbon_settings rpcd backend.
+ * System → Theme Settings. Settings are stored by the local luci.carbon_settings rpcd backend.
  */
 const call = (method, params) => rpc.declare({ object: 'luci.carbon_settings', method: method, params: params, expect: { '': {} }, reject: true });
 const setDefaultHome = call('set_default_home', [ 'enabled' ]);
@@ -196,7 +196,7 @@ return view.extend({
 		const groups = [];
 		if (customHome) groups.push(group(tr('Appearance'), [homeSection(data)]));
 		groups.push(group(tr('Customize'), [dashboardSection(data), simpleMenuSection(data)]));
-		return E('div', { 'class': 'cbi-map cb-settings' }, [E('h2', {}, tr('JDCloud Athena Settings')), ...groups]);
+		return E('div', { 'class': 'cbi-map cb-settings' }, [E('h2', {}, tr('Theme Settings')), ...groups]);
 	},
 	handleSave: null,
 	handleSaveApply: null,
