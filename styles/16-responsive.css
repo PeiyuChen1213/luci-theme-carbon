@@ -82,7 +82,21 @@ body:has(#maincontent .table) { --cb-content-max: var(--cb-content-wide); }
 		min-width: 0;
 	}
 	[data-page="admin-status-overview"] .cbi-progressbar::before { white-space: normal; }
-	.cb-hero { padding: 18px 16px; }
+	.cb-hero {
+		grid-template-columns: minmax(0, 1fr) 92px;
+		grid-template-areas: "identity art" "meta meta";
+		gap: 6px 4px;
+		min-height: 0;
+		padding: 16px 16px 12px;
+	}
+	.cb-hero-id { gap: 10px; }
+	.cb-hero-icon { width: 40px; height: 40px; }
+	.cb-hero-title { font-size: 18px; }
+	.cb-hero-kicker { font-size: 9px; }
+	.cb-hero-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+	.cb-hero-art { min-height: 104px; }
+	.cb-hero-product { width: 112px; height: 104px; }
+	.cb-hero-art::before { width: 80px; height: 60px; right: 0; }
 	.cb-sheet {
 		top: auto;
 		right: 0;
@@ -121,7 +135,7 @@ body:has(#maincontent .table) { --cb-content-max: var(--cb-content-wide); }
 	.cb-sheet-dock.show { transform: translateX(-50%); }
 	/* hero meta becomes a tidy list: status pill on its own row, then
 	   label/value rows — no more crowding next to the badge */
-	.cb-hero-meta { flex: 1 1 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+	.cb-hero-meta { flex: 1 1 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 10px; }
 	.cb-hero-meta > .cb-pill { justify-self: start; margin: 0 0 12px; }
 	.cb-hero-meta .cb-meta {
 		flex-direction: row;

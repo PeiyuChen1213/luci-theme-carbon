@@ -3568,11 +3568,18 @@
 				const wan6El = h('span', { class: 'cb-meta-val cb-mono cb-ip6', text: '—' });
 				const wan6Item = metaItem(t('WAN IPv6'), wan6El);
 				wan6Item.classList.add('hidden');
+				const product = h('img', {
+					class: 'cb-hero-product',
+					src: '/luci-static/carbon/athena-router.png',
+					alt: 'JDCloud Athena router',
+					width: '400', height: '400', loading: 'eager', decoding: 'async'
+				});
 				const el = h('div', { class: 'cb-card cb-hero span-12', 'data-panel-key': 'hero' }, [
 					h('div', { class: 'cb-hero-id' }, [
 						heroIcon(),
-						h('div', { class: 'cb-hero-text' }, [hostEl, subEl])
+						h('div', { class: 'cb-hero-text' }, [h('span', { class: 'cb-hero-kicker', text: 'ATHENA AX6600 · NSS' }), hostEl, subEl])
 					]),
+					h('div', { class: 'cb-hero-art', 'aria-hidden': 'true' }, [product]),
 					h('div', { class: 'cb-hero-meta' }, [netEl, metaItem(t('WAN IP'), wanEl), wan6Item, metaItem(t('LAN IP'), lanEl)])
 				]);
 				dash.appendChild(el);
