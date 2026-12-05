@@ -3757,9 +3757,9 @@ body.cb-dragging * {
 	position: relative;
 	z-index: 2;
 	display: grid;
-	grid-template-columns: minmax(176px, .92fr) minmax(126px, .62fr) minmax(205px, 1.08fr) minmax(270px, 1.52fr);
+	grid-template-columns: minmax(160px, .78fr) minmax(116px, .52fr) minmax(260px, 1.25fr) minmax(250px, 1.5fr);
 	align-items: center;
-	gap: 12px clamp(26px, 3.4cqi, 44px);
+	gap: 12px clamp(18px, 2.4cqi, 30px);
 }
 .cb-topo-col { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .cb-topo-col-link { align-items: center; justify-content: center; }
