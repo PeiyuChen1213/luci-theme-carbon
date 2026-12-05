@@ -3821,7 +3821,7 @@ button.cb-topo-node:active { transform: scale(.985); }
 	}
 }
 .cb-topo-router .cb-topo-title {
-	font-size: 14.5px;
+	font-size: 13px;
 	font-weight: 700;
 	letter-spacing: -.015em;
 }
@@ -4219,6 +4219,7 @@ button.cb-topo-node:active { transform: scale(.985); }
 	.cb-topo-node { gap: 10px; padding: 10px 12px; }
 	.cb-topo-router { padding: 12px 14px; }
 	.cb-topo-device { width: 72px; height: 72px; }
+	.cb-topo-router .cb-topo-title { font-size: 14.5px; }
 	.cb-topo-branch { gap: 6px; padding: 10px; }
 	.cb-topo-row { gap: 6px; padding: 4px 6px; }
 	.cb-topo-speed,
